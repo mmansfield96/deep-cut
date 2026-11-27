@@ -2,7 +2,7 @@
 // ends; browsers only draw a countdown to the times it sends them.
 import fs from 'node:fs';
 import { QUESTIONS_PER_GAME, GET_READY_MS, QUESTION_MS, RESULTS_MS, GRACE_MS, MAX_ANSWER_LENGTH } from './config.js';
-import { scoreRound, groupPoints, answerRarity } from './scoring.js';
+import { scoreRound, groupPoints, answerRarity, findInList } from './scoring.js';
 import { isPlaying, touch } from './rooms.js';
 
 const ALL_PROMPTS = JSON.parse(fs.readFileSync(new URL('./prompts.json', import.meta.url), 'utf8'));
@@ -56,7 +56,7 @@ function showResults(room, broadcast) {
   // Only answers from players taking part in this question count.
   const counted = new Map([...room.answers].filter(([id]) => isPlaying(room, room.players.get(id))));
   room.round = {
-    groups: scoreRound(counted),
+    groups: scoreRound(counted, { fromList: Boolean(room.prompts[room.questionIndex]?.answers) }),
     // Everyone's total before this round, so a host rejection can be re-applied.
     before: new Map([...room.players.values()].map((p) => [p.id, p.score])),
   };
@@ -118,10 +118,19 @@ export function submitAnswer(room, playerId, rawText) {
   if (now > room.endsAt + GRACE_MS) return { error: "Too late, time's up." };
   const text = String(rawText || '').replace(/\s+/g, ' ').trim().slice(0, MAX_ANSWER_LENGTH);
   if (!text) return { error: 'Type an answer first.' };
-  // Words that aren't in the word list don't lock in: the player tries again.
-  // Any answer they locked in earlier still stands.
-  if (!isInWordList(text)) return { notInWordList: true };
-  room.answers.set(playerId, text); // the last one submitted counts
+  // Answers that aren't accepted don't lock in: the player tries again.
+  // Any answer they locked in earlier still stands. Prompts with their own
+  // answer list (Bond films, World Cup hosts, Olympic sports) check that list;
+  // the rest check the general English word list.
+  const list = room.prompts[room.questionIndex]?.answers;
+  let answer = text;
+  if (list) {
+    answer = findInList(text, list); // stored under its proper name
+    if (!answer) return { notInWordList: true };
+  } else if (!isInWordList(text)) {
+    return { notInWordList: true };
+  }
+  room.answers.set(playerId, answer); // the last one submitted counts
   touch(room);
-  return { ok: true, answer: text };
+  return { ok: true, answer };
 }

@@ -1,15 +1,253 @@
 [
   {
     "id": 1,
-    "text": "Name a James Bond film"
+    "text": "Name a James Bond film",
+    "answers": [
+      [
+        "Dr. No",
+        "Doctor No"
+      ],
+      "From Russia with Love",
+      "Goldfinger",
+      "Thunderball",
+      "You Only Live Twice",
+      [
+        "On Her Majesty's Secret Service",
+        "OHMSS"
+      ],
+      "Diamonds Are Forever",
+      [
+        "Live and Let Die",
+        "Live & Let Die"
+      ],
+      "The Man with the Golden Gun",
+      "The Spy Who Loved Me",
+      "Moonraker",
+      "For Your Eyes Only",
+      "Octopussy",
+      [
+        "A View to a Kill",
+        "View to a Kill",
+        "A View to Kill"
+      ],
+      "The Living Daylights",
+      [
+        "Licence to Kill",
+        "License to Kill"
+      ],
+      [
+        "GoldenEye",
+        "Golden Eye"
+      ],
+      "Tomorrow Never Dies",
+      "The World Is Not Enough",
+      "Die Another Day",
+      [
+        "Casino Royale",
+        "Casino Royal"
+      ],
+      [
+        "Quantum of Solace",
+        "Quantum"
+      ],
+      "Skyfall",
+      "Spectre",
+      "No Time to Die",
+      "Never Say Never Again"
+    ]
   },
   {
     "id": 2,
-    "text": "Name a country that has hosted the World Cup"
+    "text": "Name a country that has hosted the World Cup",
+    "answers": [
+      "Uruguay",
+      "Italy",
+      "France",
+      "Brazil",
+      "Switzerland",
+      "Sweden",
+      "Chile",
+      "England",
+      "Mexico",
+      [
+        "Germany",
+        "West Germany"
+      ],
+      "Argentina",
+      "Spain",
+      [
+        "United States",
+        "USA",
+        "US",
+        "America",
+        "United States of America",
+        "U.S.A.",
+        "U.S."
+      ],
+      [
+        "South Korea",
+        "Korea",
+        "Republic of Korea"
+      ],
+      "Japan",
+      "South Africa",
+      "Russia",
+      "Qatar",
+      "Canada",
+      "China",
+      "Australia",
+      "New Zealand"
+    ]
   },
   {
     "id": 3,
-    "text": "Name a Summer Olympic sport"
+    "text": "Name a Summer Olympic sport",
+    "answers": [
+      "Archery",
+      [
+        "Athletics",
+        "Track and field",
+        "Track & field"
+      ],
+      "Badminton",
+      "Basketball",
+      [
+        "3x3 basketball",
+        "3 on 3 basketball"
+      ],
+      "Beach volleyball",
+      "Volleyball",
+      "Boxing",
+      [
+        "Breaking",
+        "Breakdancing",
+        "Breakdance",
+        "Break dancing"
+      ],
+      [
+        "Canoeing",
+        "Canoe",
+        "Canoe slalom",
+        "Canoe sprint"
+      ],
+      [
+        "Kayaking",
+        "Kayak"
+      ],
+      [
+        "Cycling",
+        "Road cycling",
+        "Track cycling",
+        "Bike racing"
+      ],
+      "BMX",
+      [
+        "Mountain biking",
+        "Mountain bike"
+      ],
+      "Diving",
+      [
+        "Equestrian",
+        "Horse riding",
+        "Horse jumping"
+      ],
+      "Dressage",
+      "Show jumping",
+      "Eventing",
+      "Fencing",
+      [
+        "Football",
+        "Soccer"
+      ],
+      "Golf",
+      [
+        "Gymnastics",
+        "Artistic gymnastics"
+      ],
+      "Rhythmic gymnastics",
+      "Trampoline",
+      "Handball",
+      [
+        "Hockey",
+        "Field hockey"
+      ],
+      "Judo",
+      "Modern pentathlon",
+      "Rowing",
+      [
+        "Rugby",
+        "Rugby sevens",
+        "Rugby 7s"
+      ],
+      "Sailing",
+      "Shooting",
+      "Skateboarding",
+      [
+        "Sport climbing",
+        "Climbing",
+        "Rock climbing",
+        "Bouldering"
+      ],
+      "Surfing",
+      "Swimming",
+      [
+        "Artistic swimming",
+        "Synchronised swimming",
+        "Synchronized swimming"
+      ],
+      [
+        "Marathon swimming",
+        "Open water swimming"
+      ],
+      [
+        "Table tennis",
+        "Ping pong"
+      ],
+      "Taekwondo",
+      "Tennis",
+      "Triathlon",
+      "Water polo",
+      "Weightlifting",
+      [
+        "Wrestling",
+        "Greco-Roman wrestling",
+        "Freestyle wrestling"
+      ],
+      "Marathon",
+      "Javelin",
+      "Discus",
+      "Shot put",
+      "Hammer throw",
+      "Pole vault",
+      "High jump",
+      "Long jump",
+      "Triple jump",
+      "Hurdles",
+      "Decathlon",
+      "Heptathlon",
+      [
+        "Sprinting",
+        "Sprint",
+        "100m",
+        "100 metres",
+        "100 meters"
+      ],
+      [
+        "Race walking",
+        "Racewalking"
+      ],
+      "Steeplechase",
+      "Relay",
+      "Baseball",
+      "Softball",
+      "Cricket",
+      "Flag football",
+      "Lacrosse",
+      "Squash",
+      "Karate",
+      "Tug of war",
+      "Polo"
+    ]
   },
   {
     "id": 4,

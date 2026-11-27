@@ -78,9 +78,14 @@ export function answersMatch(wordsA, wordsB) {
 }
 
 // Zipf score for one word, trying the plural-free form too. null = not in the file.
+// If a word has several forms in the file ("majestys" and "majesty"), use the
+// most common one, so odd spellings don't look rarer than they are.
 function wordZipf(word) {
-  for (const form of wordForms(word)) if (form in FREQUENCIES) return FREQUENCIES[form];
-  return null;
+  let best = null;
+  for (const form of wordForms(word)) {
+    if (form in FREQUENCIES && (best === null || FREQUENCIES[form] > best)) best = FREQUENCIES[form];
+  }
+  return best;
 }
 
 // How rare an answer is: the rarest of its words, ignoring small words.
@@ -98,9 +103,24 @@ export function answerRarity(text) {
   return toScore.length ? { zipf: rarest } : { unknown: true };
 }
 
+// For prompts with their own answer list: find which accepted answer the
+// player meant ("license to kill" -> "Licence to Kill"). null = not on the list.
+// Each list item is a name, or [name, other spellings...].
+export function findInList(text, list) {
+  const words = matchWords(text);
+  if (!words.length) return null;
+  for (const item of list) {
+    const [name, ...others] = Array.isArray(item) ? item : [item];
+    if ([name, ...others].some((spelling) => answersMatch(words, matchWords(spelling)))) return name;
+  }
+  return null;
+}
+
 // Groups matching answers and scores each group.
-// answers: Map of playerId -> raw text. Returns a list of groups.
-export function scoreRound(answers) {
+// answers: Map of playerId -> text. With fromList, answers are names from the
+// prompt's own list, so a name missing from the word file counts as very rare.
+// Returns a list of groups.
+export function scoreRound(answers, { fromList = false } = {}) {
   const entries = [...answers.entries()].map(([playerId, text]) => ({ playerId, text, words: matchWords(text) }));
   const groups = [];
   for (const entry of entries) {
@@ -118,6 +138,7 @@ export function scoreRound(answers) {
       rarity = answerRarity(s);
       if (!rarity.unknown) break;
     }
+    if (rarity.unknown && fromList) rarity = { zipf: 1 }; // e.g. "3x3 basketball": 100 points
     const unique = g.members.length === 1;
     return {
       id: `g${index}`,
