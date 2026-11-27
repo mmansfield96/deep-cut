@@ -12,7 +12,7 @@ function pickPrompts(count) {
     const j = Math.floor(Math.random() * (i + 1));
     [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
   }
-  return shuffled.slice(0, count);
+  return shuffled.slice(0, Math.min(count, shuffled.length));
 }
 
 // Runs `fn` at server time `at`. Only one step is ever scheduled per room.

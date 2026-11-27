@@ -2,7 +2,8 @@
 // variables; normal play uses the defaults from the spec.
 const num = (name, fallback) => Number(process.env[name]) || fallback;
 
-export const QUESTIONS_PER_GAME = num('DEEPCUT_QUESTIONS', 7);
+// Number of questions in a game. If prompts.json has fewer, the game uses them all.
+export const QUESTIONS_PER_GAME = num('DEEPCUT_QUESTIONS', 5);
 export const GET_READY_MS = num('DEEPCUT_GET_READY_MS', 3000); // "Get ready" lead-in
 export const QUESTION_MS = num('DEEPCUT_QUESTION_MS', 20000); // answer time
 export const RESULTS_MS = num('DEEPCUT_RESULTS_MS', 10000); // results screen

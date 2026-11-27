@@ -96,7 +96,7 @@ export function publicState(room) {
       id, name, score, connected, waiting: inGame && activeFrom > room.questionIndex,
     })),
     questionIndex: room.questionIndex,
-    totalQuestions: QUESTIONS_PER_GAME,
+    totalQuestions: room.prompts.length || QUESTIONS_PER_GAME,
     prompt: inGame && room.phase !== 'final' ? room.prompts[room.questionIndex]?.text ?? null : null,
     startsAt: room.startsAt,
     endsAt: room.endsAt,

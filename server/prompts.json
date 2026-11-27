@@ -1,122 +1,22 @@
 [
   {
     "id": 1,
-    "text": "Name a cheese"
+    "text": "Name a James Bond film"
   },
   {
     "id": 2,
-    "text": "Name a vegetable"
+    "text": "Name a country that has hosted the World Cup"
   },
   {
     "id": 3,
-    "text": "Name a bird"
+    "text": "Name a Summer Olympic sport"
   },
   {
     "id": 4,
-    "text": "Name a fruit"
-  },
-  {
-    "id": 5,
-    "text": "Name a breed of dog"
-  },
-  {
-    "id": 6,
-    "text": "Name a musical instrument"
-  },
-  {
-    "id": 7,
-    "text": "Name a country in Africa"
-  },
-  {
-    "id": 8,
-    "text": "Name a gemstone"
-  },
-  {
-    "id": 9,
-    "text": "Name a type of tree"
-  },
-  {
-    "id": 10,
-    "text": "Name a spice"
-  },
-  {
-    "id": 11,
-    "text": "Name a fish"
-  },
-  {
-    "id": 12,
     "text": "Name a flower"
   },
   {
-    "id": 13,
-    "text": "Name a chemical element"
-  },
-  {
-    "id": 14,
-    "text": "Name a capital city"
-  },
-  {
-    "id": 15,
-    "text": "Name a sport played with a ball"
-  },
-  {
-    "id": 16,
-    "text": "Name a kind of pasta"
-  },
-  {
-    "id": 17,
-    "text": "Name an insect"
-  },
-  {
-    "id": 18,
-    "text": "Name a dance"
-  },
-  {
-    "id": 19,
-    "text": "Name a herb"
-  },
-  {
-    "id": 20,
-    "text": "Name a planet or moon"
-  },
-  {
-    "id": 21,
-    "text": "Name a type of bread"
-  },
-  {
-    "id": 22,
-    "text": "Name a tool in a toolbox"
-  },
-  {
-    "id": 23,
-    "text": "Name a dinosaur"
-  },
-  {
-    "id": 24,
-    "text": "Name a mammal that lives in the sea"
-  },
-  {
-    "id": 25,
-    "text": "Name a cocktail"
-  },
-  {
-    "id": 26,
-    "text": "Name a board game"
-  },
-  {
-    "id": 27,
-    "text": "Name a fabric"
-  },
-  {
-    "id": 28,
-    "text": "Name a shade of blue"
-  },
-  {
-    "id": 29,
-    "text": "Name a nut"
-  },
-  {
-    "id": 30,
-    "text": "Name something you find in a kitchen drawer"
+    "id": 5,
+    "text": "Name a word in another language that is commonly used in English"
   }
 ]
