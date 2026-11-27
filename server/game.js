@@ -2,6 +2,7 @@
 // ("events") and the server answers or broadcasts the room's new state.
 import { Server } from 'socket.io';
 import { createRoom, getRoom, addPlayer, publicState, touch } from './rooms.js';
+import { startGame, submitAnswer } from './flow.js';
 
 export function attachGame(httpServer) {
   const io = new Server(httpServer);
@@ -39,7 +40,7 @@ export function attachGame(httpServer) {
         touch(room);
         broadcast(room);
       }
-      reply({ exists: true, joined: Boolean(player), state: publicState(room) });
+      reply({ exists: true, joined: Boolean(player), state: publicState(room), myAnswer: room.answers.get(playerId) ?? null });
     });
 
     // Name form: join the room with a display name.
@@ -71,6 +72,30 @@ export function attachGame(httpServer) {
         }
       }
       broadcast(room);
+    });
+
+    // Clock check: the browser uses this to work out how far its own clock
+    // is from the server's, so countdowns match even on a phone set wrong.
+    socket.on('timeSync', (_data, reply) => {
+      if (typeof reply === 'function') reply(Date.now());
+    });
+
+    // Host only: start a game from the lobby.
+    socket.on('startGame', () => {
+      const room = getRoom(current.code);
+      if (!room || room.hostId !== current.playerId || room.phase !== 'lobby') return;
+      startGame(room, broadcast);
+    });
+
+    // A player's answer to the current question.
+    socket.on('submitAnswer', ({ text } = {}, reply) => {
+      if (typeof reply !== 'function') return;
+      const room = getRoom(current.code);
+      if (!room) return reply({ error: 'That room no longer exists.' });
+      const result = submitAnswer(room, current.playerId, text);
+      reply(result);
+      // Everyone sees how many have answered (but not what).
+      if (result.ok) broadcast(room);
     });
 
     socket.on('disconnect', () => {

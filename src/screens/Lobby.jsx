@@ -18,7 +18,7 @@ export default function Lobby({ state, playerId }) {
   }
 
   function startGame() {
-    alert('Starting the game comes in step 3.');
+    socket.emit('startGame');
   }
 
   return (

@@ -4,6 +4,9 @@ import { socket, ask, getPlayerId } from '../socket.js';
 import { navigate } from '../navigate.js';
 import JoinForm from './JoinForm.jsx';
 import Lobby from './Lobby.jsx';
+import Question from './Question.jsx';
+import Results from './Results.jsx';
+import Final from './Final.jsx';
 
 // Everything that happens inside one room. Works out whether this
 // browser still needs to pick a name, then shows the right screen.
@@ -11,12 +14,14 @@ export default function Room({ code }) {
   const playerId = getPlayerId();
   const [status, setStatus] = useState('loading'); // loading | missing | name | in | removed
   const [state, setState] = useState(null);
+  const [myAnswer, setMyAnswer] = useState(null); // { q, text }: my answer, remembered across a refresh
 
   useEffect(() => {
     async function enter() {
       const res = await ask('enterRoom', { code, playerId });
       if (!res.exists) return setStatus('missing');
       setState(res.state);
+      setMyAnswer(res.myAnswer ? { q: res.state.questionIndex, text: res.myAnswer } : null);
       setStatus(res.joined ? 'in' : 'name');
     }
     const onState = (s) => setState(s);
@@ -58,5 +63,16 @@ export default function Room({ code }) {
       />
     );
   }
-  return <Lobby state={state} playerId={playerId} />;
+  const me = state.players.find((p) => p.id === playerId);
+  switch (state.phase) {
+    case 'getReady':
+    case 'question':
+      return <Question state={state} me={me} initialAnswer={myAnswer?.q === state.questionIndex ? myAnswer.text : null} />;
+    case 'results':
+      return <Results state={state} playerId={playerId} />;
+    case 'final':
+      return <Final />;
+    default:
+      return <Lobby state={state} playerId={playerId} />;
+  }
 }

@@ -6,6 +6,7 @@ const rooms = new Map(); // code -> room
 const ROOM_IDLE_LIMIT_MS = 2 * 60 * 60 * 1000; // delete after 2 hours of no activity
 const MAX_NAME_LENGTH = 20;
 const MAX_PLAYERS = 50;
+import { QUESTIONS_PER_GAME } from './config.js';
 
 // Letters and numbers that are hard to mix up when read aloud (no O/0, I/1, etc.).
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -28,7 +29,8 @@ export function createRoom(hostId) {
     prompts: [],
     startsAt: null,
     endsAt: null,
-    answers: new Map(),
+    answers: new Map(), // playerId -> answer text, for the current question
+    timer: null, // the server's next scheduled step for this room
     lastActivity: Date.now(),
   };
   rooms.set(room.code, room);
@@ -63,26 +65,61 @@ export function addPlayer(room, playerId, rawName) {
     existing.name = name;
     existing.connected = true;
   } else {
-    room.players.set(playerId, { id: playerId, name, score: 0, connected: true });
+    room.players.set(playerId, { id: playerId, name, score: 0, connected: true, activeFrom: nextPlayableQuestion(room) });
   }
   touch(room);
   return { player: room.players.get(playerId) };
 }
 
+// Someone joining mid-game starts at the next question, not the live one.
+export function nextPlayableQuestion(room) {
+  if (room.phase === 'getReady' || room.phase === 'question') return room.questionIndex + 1;
+  if (room.phase === 'results') return room.questionIndex + 1;
+  return 0; // lobby or final: they play the whole next game
+}
+
+// Can this player answer the current question?
+export function isPlaying(room, player) {
+  return Boolean(player) && player.activeFrom <= room.questionIndex;
+}
+
 // What every player is allowed to see about the room.
+// Answers stay secret until the Results screen.
 export function publicState(room) {
+  const inGame = room.phase !== 'lobby';
+  const playing = [...room.players.values()].filter((p) => isPlaying(room, p));
   return {
     code: room.code,
     hostId: room.hostId,
     phase: room.phase,
-    players: [...room.players.values()].map(({ id, name, score, connected }) => ({ id, name, score, connected })),
+    players: [...room.players.values()].map(({ id, name, score, connected, activeFrom }) => ({
+      id, name, score, connected, waiting: inGame && activeFrom > room.questionIndex,
+    })),
+    questionIndex: room.questionIndex,
+    totalQuestions: QUESTIONS_PER_GAME,
+    prompt: inGame && room.phase !== 'final' ? room.prompts[room.questionIndex]?.text ?? null : null,
+    startsAt: room.startsAt,
+    endsAt: room.endsAt,
+    resultsEndAt: room.resultsEndAt ?? null,
+    answeredCount: playing.filter((p) => room.answers.has(p.id)).length,
+    playingCount: playing.length,
+    results:
+      room.phase === 'results'
+        ? playing.map((p) => ({ playerId: p.id, name: p.name, answer: room.answers.get(p.id) ?? null }))
+        : null,
   };
+}
+
+export function deleteRoom(code) {
+  const room = rooms.get(code);
+  if (room) clearTimeout(room.timer);
+  rooms.delete(code);
 }
 
 // Every 10 minutes, delete rooms nobody has used for 2 hours.
 setInterval(() => {
   const now = Date.now();
   for (const [code, room] of rooms) {
-    if (now - room.lastActivity > ROOM_IDLE_LIMIT_MS) rooms.delete(code);
+    if (now - room.lastActivity > ROOM_IDLE_LIMIT_MS) deleteRoom(code);
   }
 }, 10 * 60 * 1000).unref();

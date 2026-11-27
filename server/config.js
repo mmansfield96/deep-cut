@@ -1,0 +1,10 @@
+// Game timings, in milliseconds. Tests can shorten them with environment
+// variables; normal play uses the defaults from the spec.
+const num = (name, fallback) => Number(process.env[name]) || fallback;
+
+export const QUESTIONS_PER_GAME = num('DEEPCUT_QUESTIONS', 7);
+export const GET_READY_MS = num('DEEPCUT_GET_READY_MS', 3000); // "Get ready" lead-in
+export const QUESTION_MS = num('DEEPCUT_QUESTION_MS', 20000); // answer time
+export const RESULTS_MS = num('DEEPCUT_RESULTS_MS', 10000); // results screen
+export const GRACE_MS = 500; // late answers allowed after the clock hits zero
+export const MAX_ANSWER_LENGTH = 60;
