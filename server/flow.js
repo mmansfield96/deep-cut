@@ -1,7 +1,7 @@
 // The game clock. The server alone decides when each question starts and
 // ends; browsers only draw a countdown to the times it sends them.
 import fs from 'node:fs';
-import { QUESTIONS_PER_GAME, GET_READY_MS, QUESTION_MS, RESULTS_MS, JUDGE_MS, GRACE_MS, MAX_ANSWER_LENGTH } from './config.js';
+import { QUESTIONS_PER_GAME, GET_READY_MS, QUESTION_MS, RESULTS_MS, GRACE_MS, MAX_ANSWER_LENGTH } from './config.js';
 import { scoreRound, groupPoints, answerRarity } from './scoring.js';
 import { isPlaying, touch } from './rooms.js';
 
@@ -57,29 +57,15 @@ function showResults(room, broadcast) {
   const counted = new Map([...room.answers].filter(([id]) => isPlaying(room, room.players.get(id))));
   room.round = {
     groups: scoreRound(counted),
-    // Everyone's total before this round, so host decisions can be re-applied.
+    // Everyone's total before this round, so a host rejection can be re-applied.
     before: new Map([...room.players.values()].map((p) => [p.id, p.score])),
   };
   applyRoundScores(room);
   room.phase = 'results';
-  touch(room);
-  if (pendingCount(room) > 0) {
-    // Wait for the host to approve or reject unknown words, up to JUDGE_MS.
-    room.resultsEndAt = null;
-    room.judgeEndsAt = Date.now() + JUDGE_MS;
-    broadcast(room);
-    schedule(room, room.judgeEndsAt, () => {
-      for (const g of room.round.groups) if (g.status === 'pending') g.status = 'rejected';
-      applyRoundScores(room);
-      startResultsCountdown(room, broadcast);
-    });
-  } else {
-    startResultsCountdown(room, broadcast);
-  }
+  startResultsCountdown(room, broadcast);
 }
 
 function startResultsCountdown(room, broadcast) {
-  room.judgeEndsAt = null;
   room.resultsEndAt = Date.now() + RESULTS_MS;
   touch(room);
   broadcast(room);
@@ -91,10 +77,6 @@ function startResultsCountdown(room, broadcast) {
       broadcast(room);
     }
   });
-}
-
-function pendingCount(room) {
-  return room.round ? room.round.groups.filter((g) => g.status === 'pending').length : 0;
 }
 
 // Total = score before this round + this round's points.
@@ -111,36 +93,18 @@ export function isInWordList(text) {
   return !answerRarity(text).unknown;
 }
 
-// Host only: approve or reject every answer still waiting at once.
-export function judgeAllPending(room, decision, broadcast) {
-  if (room.phase !== 'results' || !room.round) return;
-  if (decision !== 'approve' && decision !== 'reject') return;
-  let changed = false;
-  for (const g of room.round.groups) {
-    if (g.status === 'pending') { g.status = decision === 'approve' ? 'approved' : 'rejected'; changed = true; }
-  }
-  if (!changed) return;
-  applyRoundScores(room);
-  touch(room);
-  if (room.judgeEndsAt) startResultsCountdown(room, broadcast);
-  else broadcast(room);
-}
-
-// Host only, on the Results screen: approve an unknown word (100 points plus
-// any bonus), reject any answer (0), or undo a rejection.
+// Host only, on the Results screen: reject an answer that doesn't fit the
+// prompt (it scores 0), or undo that.
 export function judgeAnswer(room, groupId, decision, broadcast) {
   if (room.phase !== 'results' || !room.round) return;
   const group = room.round.groups.find((g) => g.id === groupId);
   if (!group) return;
-  const unknown = group.rarity === null;
   if (decision === 'reject') group.status = 'rejected';
-  else if (decision === 'approve' && unknown) group.status = 'approved';
-  else if (decision === 'restore' && !unknown) group.status = 'auto';
+  else if (decision === 'restore') group.status = 'auto';
   else return;
   applyRoundScores(room);
   touch(room);
-  if (room.judgeEndsAt && pendingCount(room) === 0) startResultsCountdown(room, broadcast);
-  else broadcast(room);
+  broadcast(room);
 }
 
 // A player's answer. Returns a message a person can read if it's refused.
@@ -154,8 +118,10 @@ export function submitAnswer(room, playerId, rawText) {
   if (now > room.endsAt + GRACE_MS) return { error: "Too late, time's up." };
   const text = String(rawText || '').replace(/\s+/g, ' ').trim().slice(0, MAX_ANSWER_LENGTH);
   if (!text) return { error: 'Type an answer first.' };
+  // Words that aren't in the word list don't lock in: the player tries again.
+  // Any answer they locked in earlier still stands.
+  if (!isInWordList(text)) return { notInWordList: true };
   room.answers.set(playerId, text); // the last one submitted counts
   touch(room);
-  // Tell the player straight away if the host will have to judge it.
-  return { ok: true, answer: text, inWordList: isInWordList(text) };
+  return { ok: true, answer: text };
 }

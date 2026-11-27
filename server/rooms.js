@@ -32,7 +32,6 @@ export function createRoom(hostId) {
     answers: new Map(), // playerId -> answer text, for the current question
     timer: null, // the server's next scheduled step for this room
     round: null, // scored answers for the Results screen
-    judgeEndsAt: null, // when the host's time to check unknown words runs out
     lastActivity: Date.now(),
   };
   rooms.set(room.code, room);
@@ -105,13 +104,12 @@ export function publicState(room) {
     resultsEndAt: room.resultsEndAt ?? null,
     answeredCount: playing.filter((p) => room.answers.has(p.id)).length,
     playingCount: playing.length,
-    judgeEndsAt: room.judgeEndsAt ?? null,
     results: room.phase === 'results' && room.round ? resultsView(room, playing) : null,
   };
 }
 
 // The Results screen: answers grouped and scored, rarest first.
-const STATUS_ORDER = { pending: 0, approved: 1, auto: 1, rejected: 2 };
+const STATUS_ORDER = { auto: 0, rejected: 1 };
 function resultsView(room, playing) {
   const name = (id) => room.players.get(id)?.name ?? 'Someone';
   const groups = room.round.groups
@@ -120,7 +118,7 @@ function resultsView(room, playing) {
       answer: g.display,
       players: g.playerIds.map((id) => ({ id, name: name(id) })),
       unique: g.unique,
-      rarity: g.rarity, // null = not in the word list
+      rarity: g.rarity,
       status: g.status,
       points: room.round.earned.get(g.playerIds[0]) ?? 0,
     }))

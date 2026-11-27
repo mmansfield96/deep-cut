@@ -126,15 +126,15 @@ export function scoreRound(answers) {
       unique,
       zipf: rarity.unknown ? null : rarity.zipf,
       rarity: rarity.unknown ? null : rarityPoints(rarity.zipf),
-      // Unknown words wait for the host; everything else is scored automatically.
-      status: rarity.unknown ? 'pending' : 'auto',
+      // Answers are checked against the word list when submitted, so an
+      // unknown word here is unusual; it simply scores 0.
+      status: rarity.unknown ? 'rejected' : 'auto',
     };
   });
 }
 
-// Points each player in a group gets, given the host's decision.
+// Points each player in a group gets. A rejected answer scores 0.
 export function groupPoints(group) {
-  if (group.status === 'rejected' || group.status === 'pending') return 0;
-  const rarity = group.status === 'approved' ? MAX_RARITY : group.rarity;
-  return rarity + (group.unique ? UNIQUE_BONUS : 0);
+  if (group.status === 'rejected' || group.rarity === null) return 0;
+  return group.rarity + (group.unique ? UNIQUE_BONUS : 0);
 }

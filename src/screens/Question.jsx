@@ -4,18 +4,18 @@ import { useServerNow } from '../clock.js';
 
 // The Get-ready lead-in and the question itself. Everything here is timed
 // from startsAt and endsAt, which come from the server.
-export default function Question({ state, me, initialAnswer, initialInWordList }) {
+export default function Question({ state, me, initialAnswer }) {
   const now = useServerNow();
   const [draft, setDraft] = useState(initialAnswer ?? '');
   const [locked, setLocked] = useState(initialAnswer ?? null);
-  const [inWordList, setInWordList] = useState(initialInWordList ?? true);
+  const [goFish, setGoFish] = useState(null); // the last word that wasn't in the word list
   const [error, setError] = useState('');
 
   // A fresh question clears the previous answer.
   useEffect(() => {
     setDraft(initialAnswer ?? '');
     setLocked(initialAnswer ?? null);
-    setInWordList(initialInWordList ?? true);
+    setGoFish(null);
     setError('');
   }, [state.questionIndex]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -52,9 +52,10 @@ export default function Question({ state, me, initialAnswer, initialInWordList }
     if (!draft.trim() || timeUp) return;
     setError('');
     const res = await ask('submitAnswer', { text: draft });
+    if (res.notInWordList) return setGoFish(draft.trim());
     if (res.error) return setError(res.error);
+    setGoFish(null);
     setLocked(res.answer);
-    setInWordList(res.inWordList);
   }
 
   const changed = draft.trim() && draft.trim() !== locked;
@@ -89,9 +90,10 @@ export default function Question({ state, me, initialAnswer, initialInWordList }
           Answer locked in: <strong>{locked}</strong>
         </p>
       )}
-      {locked && !inWordList && (
-        <p className="go-fish" role="status">
-          <strong>Not in word list - go fish.</strong> Try another answer, or keep this one and the host will approve or reject it.
+      {goFish && (
+        <p className="go-fish" role="alert">
+          <strong>Not in word list - go fish.</strong> "{goFish}" didn't count. Try another answer
+          {locked ? `; "${locked}" still stands until you lock in a new one.` : ' before time runs out.'}
         </p>
       )}
       {error && <p className="error" role="alert">{error}</p>}

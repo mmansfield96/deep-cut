@@ -21,7 +21,7 @@ export default function Room({ code }) {
       const res = await ask('enterRoom', { code, playerId });
       if (!res.exists) return setStatus('missing');
       setState(res.state);
-      setMyAnswer(res.myAnswer ? { q: res.state.questionIndex, text: res.myAnswer, inWordList: res.myAnswerInWordList } : null);
+      setMyAnswer(res.myAnswer ? { q: res.state.questionIndex, text: res.myAnswer } : null);
       setStatus(res.joined ? 'in' : 'name');
     }
     const onState = (s) => setState(s);
@@ -67,8 +67,7 @@ export default function Room({ code }) {
   switch (state.phase) {
     case 'getReady':
     case 'question':
-      return <Question state={state} me={me} initialAnswer={myAnswer?.q === state.questionIndex ? myAnswer.text : null}
-          initialInWordList={myAnswer?.q === state.questionIndex ? myAnswer.inWordList : null} />;
+      return <Question state={state} me={me} initialAnswer={myAnswer?.q === state.questionIndex ? myAnswer.text : null} />;
     case 'results':
       return <Results state={state} playerId={playerId} />;
     case 'final':
