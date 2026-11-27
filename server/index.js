@@ -4,6 +4,7 @@ import express from 'express';
 import { createServer } from 'node:http';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { attachGame } from './game.js';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const isProduction = process.env.NODE_ENV === 'production';
@@ -11,6 +12,7 @@ const port = process.env.PORT || 3000;
 
 const app = express();
 const httpServer = createServer(app);
+attachGame(httpServer);
 
 // A tiny check that the server is alive.
 app.get('/api/health', (req, res) => res.json({ ok: true, time: Date.now() }));
