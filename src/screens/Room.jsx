@@ -71,7 +71,7 @@ export default function Room({ code }) {
     case 'results':
       return <Results state={state} playerId={playerId} />;
     case 'final':
-      return <Final state={state} />;
+      return <Final state={state} playerId={playerId} />;
     default:
       return <Lobby state={state} playerId={playerId} />;
   }

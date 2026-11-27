@@ -80,10 +80,11 @@ export function attachGame(httpServer) {
       if (typeof reply === 'function') reply(Date.now());
     });
 
-    // Host only: start a game from the lobby.
+    // Host only: start a game from the lobby, or Play again from the final leaderboard.
     socket.on('startGame', () => {
       const room = getRoom(current.code);
-      if (!room || room.hostId !== current.playerId || room.phase !== 'lobby') return;
+      if (!room || room.hostId !== current.playerId) return;
+      if (room.phase !== 'lobby' && room.phase !== 'final') return;
       startGame(room, broadcast);
     });
 

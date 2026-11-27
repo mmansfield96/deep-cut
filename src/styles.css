@@ -192,3 +192,15 @@ button.link-button {
 button.small { padding: 6px 12px; font-size: 0.85rem; font-weight: 700; border-radius: 999px; background: rgba(255, 255, 255, 0.2); color: var(--text); }
 button.small.reject { background: rgba(0, 10, 42, 0.35); }
 .go-fish { margin: 0; padding: 12px 16px; border-radius: 12px; background: #ffd166; color: #2a1d00; }
+
+/* ---- Step 5: final leaderboard ---- */
+.final .tagline strong { color: var(--text); }
+.leaderboard li { padding: 12px 14px; font-size: 1.1rem; }
+.leaderboard .rank {
+  width: 2rem; height: 2rem; border-radius: 999px; display: inline-flex;
+  align-items: center; justify-content: center; background: rgba(255, 255, 255, 0.15);
+}
+.leaderboard li.place-1 .rank { background: #ffd166; color: #2a1d00; }
+.leaderboard li.place-2 .rank { background: #e3e8f5; color: #1a2340; }
+.leaderboard li.place-3 .rank { background: #f0b88a; color: #3a1d06; }
+.final .play-again { align-self: center; margin-top: 8px; }
