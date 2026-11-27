@@ -1,7 +1,8 @@
 import { useServerNow } from '../clock.js';
+import Scoreboard from './Scoreboard.jsx';
 
-// Shown to everyone when the clock runs out. Step 4 adds points and
-// sorts the answers rarest first; for now it lists what each person said.
+// Shown to everyone when the clock runs out: what each person said, and the
+// top 5 scores so far. Step 4 adds points and sorts answers rarest first.
 export default function Results({ state, playerId }) {
   const now = useServerNow();
   const secondsLeft = Math.max(0, Math.ceil((state.resultsEndAt - now) / 1000));
@@ -11,7 +12,9 @@ export default function Results({ state, playerId }) {
     <main className="screen question">
       <p className="label">Question {state.questionIndex + 1} of {state.totalQuestions} · Results</p>
       <h2 className="prompt">{state.prompt}</h2>
-      <ul className="player-list">
+      <div className="results-layout">
+      <Scoreboard players={state.players} playerId={playerId} />
+      <ul className="player-list results-answers">
         {state.results.map((r) => (
           <li key={r.playerId}>
             <span className="player-name">
@@ -22,6 +25,7 @@ export default function Results({ state, playerId }) {
           </li>
         ))}
       </ul>
+      </div>
       <p className="tagline center-text">
         {isLast ? 'Final scores' : 'Next question'} in {secondsLeft}…
       </p>

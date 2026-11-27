@@ -146,3 +146,25 @@ button.link-button {
 
 .answer { font-weight: 700; text-align: right; overflow-wrap: anywhere; }
 .answer.none { font-weight: 400; opacity: 0.6; font-style: italic; }
+
+/* ---- Top 5 scoreboard after each round ---- */
+.results-layout { display: flex; flex-direction: column; gap: 16px; }
+/* On wider screens the answers sit on the left and the top 5 on the right. */
+@media (min-width: 760px) {
+  .question:has(.results-layout) { max-width: 900px; }
+  .results-layout { flex-direction: row-reverse; align-items: flex-start; }
+  .results-layout .scoreboard { flex: 0 0 300px; }
+  .results-layout .results-answers { flex: 1; }
+}
+.score-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.score-list li {
+  display: flex; align-items: center; gap: 12px;
+  padding: 10px 12px; border-radius: 10px; background: rgba(255, 255, 255, 0.08);
+}
+.score-list li.me { background: #ffffff; color: var(--de-blue); }
+.score-list li.me .tag { background: rgba(37, 87, 245, 0.15); }
+.score-list .rank { font-weight: 800; min-width: 1.5ch; text-align: center; }
+.score-list .player-name { flex: 1; }
+.score-list .score { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tie-note, .my-rank { margin: 10px 0 0; color: var(--muted); font-size: 0.95rem; }
+.my-rank strong { color: var(--text); }
