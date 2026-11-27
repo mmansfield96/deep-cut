@@ -205,3 +205,23 @@ button.small.reject { background: rgba(0, 10, 42, 0.35); }
 .leaderboard li.place-3 .rank { background: #f0b88a; color: #3a1d06; }
 .final .play-again { align-self: center; margin-top: 8px; }
 .hint { color: var(--muted); font-size: 0.95rem; margin: 0; }
+
+/* ---- Step 7: laptop screens with big rooms ---- */
+@media (min-width: 760px) {
+  /* Lobby: players in columns so a room of 50 fits on screen. */
+  .lobby { max-width: 900px; }
+  .lobby .player-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); }
+  /* Results: the top 5 stays in view while you scroll a long answer list. */
+  .results-layout .scoreboard { position: sticky; top: 16px; }
+  /* Final leaderboard: two columns for big rooms. */
+  .final { max-width: 900px; }
+  .final .leaderboard:has(li:nth-child(13)) { display: grid; grid-template-columns: 1fr 1fr; grid-auto-flow: row; }
+}
+@media (min-width: 760px) {
+  /* Question screen: bigger prompt and answer box on a laptop. */
+  .question:not(.results):not(.final) { max-width: 820px; padding-top: 48px; gap: 20px; }
+  .question:not(.results):not(.final) .prompt { font-size: clamp(2.6rem, 4.5vw, 3.6rem); }
+  .question:not(.results):not(.final) .text-input { font-size: 1.4rem; padding: 18px 24px; }
+  .question:not(.results):not(.final) .countdown-track { height: 18px; }
+  .question:not(.results):not(.final) .countdown-seconds { font-size: 2rem; }
+}
