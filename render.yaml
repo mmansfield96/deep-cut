@@ -1,0 +1,10 @@
+# Settings for hosting Deep Cut on Render (render.com).
+# Render reads this file when you create a "Blueprint" from the GitHub repo.
+services:
+  - type: web
+    name: deep-cut
+    runtime: node
+    plan: free
+    buildCommand: npm install && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
