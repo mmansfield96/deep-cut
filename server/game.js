@@ -2,7 +2,7 @@
 // ("events") and the server answers or broadcasts the room's new state.
 import { Server } from 'socket.io';
 import { createRoom, getRoom, addPlayer, publicState, touch } from './rooms.js';
-import { startGame, submitAnswer, judgeAnswer } from './flow.js';
+import { startGame, submitAnswer, judgeAnswer, judgeAllPending, isInWordList } from './flow.js';
 
 export function attachGame(httpServer) {
   const io = new Server(httpServer);
@@ -40,7 +40,8 @@ export function attachGame(httpServer) {
         touch(room);
         broadcast(room);
       }
-      reply({ exists: true, joined: Boolean(player), state: publicState(room), myAnswer: room.answers.get(playerId) ?? null });
+      reply({ exists: true, joined: Boolean(player), state: publicState(room), myAnswer: room.answers.get(playerId) ?? null,
+        myAnswerInWordList: room.answers.has(playerId) ? isInWordList(room.answers.get(playerId)) : null });
     });
 
     // Name form: join the room with a display name.
@@ -92,6 +93,12 @@ export function attachGame(httpServer) {
       const room = getRoom(current.code);
       if (!room || room.hostId !== current.playerId) return;
       judgeAnswer(room, String(groupId), decision, broadcast);
+    });
+
+    socket.on('judgeAll', ({ decision } = {}) => {
+      const room = getRoom(current.code);
+      if (!room || room.hostId !== current.playerId) return;
+      judgeAllPending(room, decision, broadcast);
     });
 
     // A player's answer to the current question.

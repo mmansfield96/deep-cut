@@ -2,7 +2,7 @@
 // ends; browsers only draw a countdown to the times it sends them.
 import fs from 'node:fs';
 import { QUESTIONS_PER_GAME, GET_READY_MS, QUESTION_MS, RESULTS_MS, JUDGE_MS, GRACE_MS, MAX_ANSWER_LENGTH } from './config.js';
-import { scoreRound, groupPoints } from './scoring.js';
+import { scoreRound, groupPoints, answerRarity } from './scoring.js';
 import { isPlaying, touch } from './rooms.js';
 
 const ALL_PROMPTS = JSON.parse(fs.readFileSync(new URL('./prompts.json', import.meta.url), 'utf8'));
@@ -107,6 +107,25 @@ function applyRoundScores(room) {
   }
 }
 
+export function isInWordList(text) {
+  return !answerRarity(text).unknown;
+}
+
+// Host only: approve or reject every answer still waiting at once.
+export function judgeAllPending(room, decision, broadcast) {
+  if (room.phase !== 'results' || !room.round) return;
+  if (decision !== 'approve' && decision !== 'reject') return;
+  let changed = false;
+  for (const g of room.round.groups) {
+    if (g.status === 'pending') { g.status = decision === 'approve' ? 'approved' : 'rejected'; changed = true; }
+  }
+  if (!changed) return;
+  applyRoundScores(room);
+  touch(room);
+  if (room.judgeEndsAt) startResultsCountdown(room, broadcast);
+  else broadcast(room);
+}
+
 // Host only, on the Results screen: approve an unknown word (100 points plus
 // any bonus), reject any answer (0), or undo a rejection.
 export function judgeAnswer(room, groupId, decision, broadcast) {
@@ -137,5 +156,6 @@ export function submitAnswer(room, playerId, rawText) {
   if (!text) return { error: 'Type an answer first.' };
   room.answers.set(playerId, text); // the last one submitted counts
   touch(room);
-  return { ok: true, answer: text };
+  // Tell the player straight away if the host will have to judge it.
+  return { ok: true, answer: text, inWordList: isInWordList(text) };
 }

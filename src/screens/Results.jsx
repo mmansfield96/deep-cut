@@ -13,12 +13,13 @@ export default function Results({ state, playerId }) {
   const pending = groups.filter((g) => g.status === 'pending').length;
   const isLast = state.questionIndex + 1 >= state.totalQuestions;
   const judge = (groupId, decision) => socket.emit('judgeAnswer', { groupId, decision });
+  const judgeAll = (decision) => socket.emit('judgeAll', { decision });
 
   let footer;
   if (state.judgeEndsAt) {
     const s = Math.max(0, Math.ceil((state.judgeEndsAt - now) / 1000));
     footer = isHost
-      ? `Approve or reject the ${pending === 1 ? 'answer' : `${pending} answers`} marked "Not in word list" to carry on (${s}s, then undecided ones score 0).`
+      ? `Approve or reject the ${pending === 1 ? 'answer' : `${pending} answers`} marked "Not in word list" to carry on. You have ${s}s, then any left undecided score 0.`
       : `Waiting for the host to check ${pending === 1 ? 'an answer' : `${pending} answers`}… (${s}s)`;
   } else if (state.resultsEndAt) {
     const s = Math.max(0, Math.ceil((state.resultsEndAt - now) / 1000));
@@ -30,6 +31,12 @@ export default function Results({ state, playerId }) {
       <p className="label">Question {state.questionIndex + 1} of {state.totalQuestions} · Results</p>
       <h2 className="prompt">{state.prompt}</h2>
       {footer && <p className={state.judgeEndsAt ? 'judge-banner' : 'tagline center-text'} role="status">{footer}</p>}
+      {isHost && pending > 1 && (
+        <div className="judge-all">
+          <button className="small approve" onClick={() => judgeAll('approve')}>Approve all {pending}</button>
+          <button className="small reject" onClick={() => judgeAll('reject')}>Reject all {pending}</button>
+        </div>
+      )}
       <div className="results-layout">
         <Scoreboard players={state.players} playerId={playerId} />
         <ul className="answer-list results-answers">
@@ -56,7 +63,7 @@ function AnswerRow({ group: g, playerId, isHost, judge }) {
   const unknown = g.rarity === null;
 
   let detail;
-  if (g.status === 'pending') detail = <span className="badge warn">Not in word list</span>;
+  if (g.status === 'pending') detail = <span className="badge warn">{mine ? 'Not in word list - go fish' : 'Not in word list'}</span>;
   else if (g.status === 'rejected') detail = <span className="badge">Rejected by host</span>;
   else {
     const rarity = g.status === 'approved' ? 100 : g.rarity;

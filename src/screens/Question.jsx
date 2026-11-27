@@ -4,16 +4,18 @@ import { useServerNow } from '../clock.js';
 
 // The Get-ready lead-in and the question itself. Everything here is timed
 // from startsAt and endsAt, which come from the server.
-export default function Question({ state, me, initialAnswer }) {
+export default function Question({ state, me, initialAnswer, initialInWordList }) {
   const now = useServerNow();
   const [draft, setDraft] = useState(initialAnswer ?? '');
   const [locked, setLocked] = useState(initialAnswer ?? null);
+  const [inWordList, setInWordList] = useState(initialInWordList ?? true);
   const [error, setError] = useState('');
 
   // A fresh question clears the previous answer.
   useEffect(() => {
     setDraft(initialAnswer ?? '');
     setLocked(initialAnswer ?? null);
+    setInWordList(initialInWordList ?? true);
     setError('');
   }, [state.questionIndex]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -52,6 +54,7 @@ export default function Question({ state, me, initialAnswer }) {
     const res = await ask('submitAnswer', { text: draft });
     if (res.error) return setError(res.error);
     setLocked(res.answer);
+    setInWordList(res.inWordList);
   }
 
   const changed = draft.trim() && draft.trim() !== locked;
@@ -84,6 +87,11 @@ export default function Question({ state, me, initialAnswer }) {
       {locked && (
         <p className="locked" role="status">
           Answer locked in: <strong>{locked}</strong>
+        </p>
+      )}
+      {locked && !inWordList && (
+        <p className="go-fish" role="status">
+          <strong>Not in word list - go fish.</strong> Try another answer, or keep this one and the host will approve or reject it.
         </p>
       )}
       {error && <p className="error" role="alert">{error}</p>}
