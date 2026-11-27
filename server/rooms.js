@@ -5,7 +5,7 @@ const rooms = new Map(); // code -> room
 
 const ROOM_IDLE_LIMIT_MS = 2 * 60 * 60 * 1000; // delete after 2 hours of no activity
 const MAX_NAME_LENGTH = 20;
-const MAX_PLAYERS = 30;
+const MAX_PLAYERS = 50;
 
 // Letters and numbers that are hard to mix up when read aloud (no O/0, I/1, etc.).
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
