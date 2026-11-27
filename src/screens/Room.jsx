@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import Logo from '../Logo.jsx';
-import { socket, ask, getPlayerId } from '../socket.js';
+import { socket, ask, getPlayerId, setPlayerId } from '../socket.js';
 import { navigate } from '../navigate.js';
 import JoinForm from './JoinForm.jsx';
 import Lobby from './Lobby.jsx';
@@ -11,7 +11,7 @@ import Final from './Final.jsx';
 // Everything that happens inside one room. Works out whether this
 // browser still needs to pick a name, then shows the right screen.
 export default function Room({ code }) {
-  const playerId = getPlayerId();
+  const [playerId, setPid] = useState(getPlayerId);
   const [status, setStatus] = useState('loading'); // loading | missing | name | in | removed
   const [state, setState] = useState(null);
   const [myAnswer, setMyAnswer] = useState(null); // { q, text }: my answer, remembered across a refresh
@@ -59,7 +59,16 @@ export default function Room({ code }) {
       <JoinForm
         code={code}
         isHost={state?.hostId === playerId}
-        onJoined={(s) => { setState(s); setStatus('in'); }}
+        onJoined={(res) => {
+          if (res.playerId && res.playerId !== playerId) {
+            // Took back an away player: this tab becomes that player.
+            setPlayerId(res.playerId);
+            setPid(res.playerId);
+          }
+          setMyAnswer(res.myAnswer ? { q: res.state.questionIndex, text: res.myAnswer } : null);
+          setState(res.state);
+          setStatus('in');
+        }}
       />
     );
   }

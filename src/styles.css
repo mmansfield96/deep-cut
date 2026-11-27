@@ -204,3 +204,4 @@ button.small.reject { background: rgba(0, 10, 42, 0.35); }
 .leaderboard li.place-2 .rank { background: #e3e8f5; color: #1a2340; }
 .leaderboard li.place-3 .rank { background: #f0b88a; color: #3a1d06; }
 .final .play-again { align-self: center; margin-top: 8px; }
+.hint { color: var(--muted); font-size: 0.95rem; margin: 0; }

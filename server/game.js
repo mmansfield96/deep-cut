@@ -51,10 +51,16 @@ export function attachGame(httpServer) {
       if (!isId(playerId)) return reply({ error: 'Something went wrong. Refresh the page and try again.' });
       const result = addPlayer(room, playerId, name);
       if (result.error) return reply({ error: result.error });
-      setCurrent(room.code, playerId);
+      setCurrent(room.code, result.playerId);
       socket.join(room.code);
       broadcast(room);
-      reply({ ok: true, state: publicState(room) });
+      reply({
+        ok: true,
+        playerId: result.playerId, // differs from the one sent if they took back an away player
+        rejoined: Boolean(result.rejoined),
+        state: publicState(room),
+        myAnswer: room.answers.get(result.playerId) ?? null,
+      });
     });
 
     // Host only: remove a player from the room.

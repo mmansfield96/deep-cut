@@ -14,7 +14,7 @@ export default function JoinForm({ code, isHost, onJoined }) {
     const res = await ask('joinRoom', { code, playerId: getPlayerId(), name });
     setBusy(false);
     if (res.error) return setError(res.error);
-    onJoined(res.state);
+    onJoined(res);
   }
 
   return (
@@ -40,6 +40,7 @@ export default function JoinForm({ code, isHost, onJoined }) {
         </button>
       </form>
       {error && <p className="error" role="alert">{error}</p>}
+      {!isHost && <p className="hint">Coming back? Type the same name to pick up where you left off.</p>}
     </main>
   );
 }

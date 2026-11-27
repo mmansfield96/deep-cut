@@ -51,13 +51,21 @@ export function cleanName(name) {
 }
 
 // Adds a player, or returns an error message a person can read.
+// If the name belongs to a player who is away (their tab closed, phone died),
+// this person takes that player back over, keeping their score: the reply's
+// playerId is then the old player's ID, which the browser switches to.
 export function addPlayer(room, playerId, rawName) {
   const name = cleanName(rawName);
   if (!name) return { error: 'Please type a name.' };
-  const taken = [...room.players.values()].some(
+  const sameName = [...room.players.values()].find(
     (p) => p.id !== playerId && p.name.toLowerCase() === name.toLowerCase()
   );
-  if (taken) return { error: `Someone in this room is already called ${name}. Try another name.` };
+  if (sameName && !sameName.connected) {
+    sameName.connected = true;
+    touch(room);
+    return { player: sameName, playerId: sameName.id, rejoined: true };
+  }
+  if (sameName) return { error: `Someone in this room is already called ${name}. Try another name.` };
   if (!room.players.has(playerId) && room.players.size >= MAX_PLAYERS) {
     return { error: `This room is full (${MAX_PLAYERS} players).` };
   }
@@ -69,7 +77,7 @@ export function addPlayer(room, playerId, rawName) {
     room.players.set(playerId, { id: playerId, name, score: 0, connected: true, activeFrom: nextPlayableQuestion(room) });
   }
   touch(room);
-  return { player: room.players.get(playerId) };
+  return { player: room.players.get(playerId), playerId };
 }
 
 // Someone joining mid-game starts at the next question, not the live one.
