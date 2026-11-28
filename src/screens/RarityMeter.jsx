@@ -1,17 +1,21 @@
 import { useEffect, useState } from 'react';
 import { TIERS, MAX_POINTS, UNIQUE_BONUS, tierFor, toPercent } from '../rarity.js';
 
-// After each question: your DE logo rises up the scale to the points your
-// answer earned. Rarer answers climb higher.
+// After each question: your DE logo blasts off like a rocket and climbs the
+// scale to the points your answer earned. Rarer answers climb higher.
 export default function RarityMeter({ group, questionIndex }) {
   const points = group?.points ?? 0;
   const [level, setLevel] = useState(0);
+  const [rising, setRising] = useState(false);
 
   // Start at the bottom, then rise, so the climb is visible every round.
+  // The exhaust burns hard while climbing, then settles to a hover.
   useEffect(() => {
     setLevel(0);
-    const t = setTimeout(() => setLevel(points), 80);
-    return () => clearTimeout(t);
+    setRising(false);
+    const lift = setTimeout(() => { setLevel(points); setRising(points > 0); }, 80);
+    const land = setTimeout(() => setRising(false), 2100);
+    return () => { clearTimeout(lift); clearTimeout(land); };
   }, [points, questionIndex]);
 
   let caption;
@@ -38,14 +42,24 @@ export default function RarityMeter({ group, questionIndex }) {
           <div className="meter-bonus-zone" style={{ bottom: `${toPercent(100)}%`, height: `${100 - toPercent(100)}%` }}>
             <span>only-answer bonus</span>
           </div>
-          <div className="meter-trail" style={{ height: `${toPercent(level)}%` }} />
-          <div className="meter-logo" style={{ bottom: `${toPercent(level)}%` }}>
-            <img src="/de-logo.png" alt="" />
+          <div className="meter-trail" style={{ height: `max(0px, calc(${toPercent(level)}% - 30px))` }} />
+          <div className={rising ? 'meter-logo rising' : 'meter-logo'} style={{ bottom: `${toPercent(level)}%` }}>
+            <Rocket lit={points > 0} />
             <span className="meter-points">+{points}</span>
           </div>
         </div>
       </div>
       <p className="meter-caption">{caption}</p>
     </section>
+  );
+}
+
+// The DE logo with rocket exhaust coming out of the bottom.
+export function Rocket({ lit = true }) {
+  return (
+    <span className="rocket">
+      <img src="/de-logo.png" alt="" />
+      {lit && <span className="flame" aria-hidden="true"><span className="flame-core" /></span>}
+    </span>
   );
 }

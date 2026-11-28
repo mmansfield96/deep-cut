@@ -1,13 +1,16 @@
 import { useEffect, useState } from 'react';
 import { MAX_POINTS, toPercent } from '../rarity.js';
+import { Rocket } from './RarityMeter.jsx';
 
 // Final screen: how high each of your answers climbed, question by question.
 export default function GameChart({ history }) {
   const [risen, setRisen] = useState(false);
+  const [landed, setLanded] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setRisen(true), 120);
-    return () => clearTimeout(t);
-  }, []);
+    const l = setTimeout(() => setLanded(true), 120 + 1400 + history.length * 150);
+    return () => { clearTimeout(t); clearTimeout(l); };
+  }, [history.length]);
   const gridlines = [0, 25, 50, 75, 100, 125];
 
   return (
@@ -26,10 +29,10 @@ export default function GameChart({ history }) {
                 <span className="chart-skip">-</span>
               ) : (
                 <>
-                  <div className="chart-line" style={{ height: risen ? `${toPercent(pts)}%` : 0, transitionDelay: `${i * 150}ms` }} />
-                  <div className="chart-logo" style={{ bottom: risen ? `${toPercent(pts)}%` : 0, transitionDelay: `${i * 150}ms` }}>
+                  <div className="chart-line" style={{ height: risen ? `max(0px, calc(${toPercent(pts)}% - 26px))` : 0, transitionDelay: `${i * 150}ms` }} />
+                  <div className={landed ? 'chart-logo' : 'chart-logo rising'} style={{ bottom: risen ? `${toPercent(pts)}%` : 0, transitionDelay: `${i * 150}ms` }}>
                     <span className="chart-pts">{pts}</span>
-                    <img src="/de-logo.png" alt="" />
+                    <Rocket lit={pts > 0} />
                   </div>
                 </>
               )}

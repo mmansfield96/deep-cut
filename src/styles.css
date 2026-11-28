@@ -229,8 +229,8 @@ button.small.reject { background: rgba(0, 10, 42, 0.35); }
 /* ---- Rarity meter: your DE logo rises to your points ---- */
 /* Laptop: your meter | answers | top 5, side by side. */
 @media (min-width: 1100px) {
-  .question:has(.results-layout.with-meter) { max-width: 1240px; }
-  .results-layout.with-meter { display: grid; grid-template-columns: 280px 1fr 280px; align-items: start; }
+  .question:has(.results-layout.with-meter) { max-width: 1290px; }
+  .results-layout.with-meter { display: grid; grid-template-columns: 330px 1fr 280px; align-items: start; }
   .results-layout.with-meter .meter-panel { grid-column: 1; grid-row: 1; position: sticky; top: 16px; }
   .results-layout.with-meter .results-answers { grid-column: 2; grid-row: 1; }
   .results-layout.with-meter .scoreboard { grid-column: 3; grid-row: 1; }
@@ -241,12 +241,12 @@ button.small.reject { background: rgba(0, 10, 42, 0.35); }
 }
 .meter-panel { display: flex; flex-direction: column; gap: 6px; }
 .meter-answer { margin: 0; font-size: 1.3rem; font-weight: 800; overflow-wrap: anywhere; }
-.meter { padding: 18px 0 10px; }
-.meter-scale { position: relative; height: 240px; margin-left: 34px; margin-right: 96px; border-left: 2px solid rgba(255, 255, 255, 0.35); }
-.meter-mark { position: absolute; left: -34px; right: -96px; height: 0; border-top: 1px dashed rgba(255, 255, 255, 0.18); }
+.meter { padding: 18px 0 34px; }
+.meter-scale { position: relative; height: 250px; margin-left: 34px; margin-right: 136px; border-left: 2px solid rgba(255, 255, 255, 0.35); }
+.meter-mark { position: absolute; left: -34px; right: -136px; height: 0; border-top: 1px dashed rgba(255, 255, 255, 0.18); }
 .meter-num { position: absolute; left: 0; top: -0.6em; width: 28px; text-align: right; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
 .meter-tier { position: absolute; right: 0; top: -0.6em; font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
-.meter-bonus-zone { position: absolute; left: 0; right: -96px; background: rgba(255, 209, 102, 0.16); }
+.meter-bonus-zone { position: absolute; left: 0; right: -136px; background: rgba(255, 209, 102, 0.16); }
 .meter-bonus-zone span { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 0.68rem; color: #ffd166; }
 .meter-mark:last-of-type .meter-tier { display: none; }
 .meter-trail {
@@ -259,7 +259,7 @@ button.small.reject { background: rgba(0, 10, 42, 0.35); }
   display: flex; align-items: center; gap: 8px;
   transition: bottom 2s cubic-bezier(0.33, 0.1, 0.25, 1);
 }
-.meter-logo img { height: 34px; width: auto; filter: drop-shadow(0 2px 6px rgba(0, 10, 42, 0.45)); }
+
 .meter-points { font-weight: 800; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
 .meter-caption { margin: 0; color: var(--muted); font-size: 0.95rem; }
 
@@ -278,8 +278,39 @@ button.small.reject { background: rgba(0, 10, 42, 0.35); }
   position: absolute; transform: translateY(50%); display: flex; flex-direction: column; align-items: center;
   transition: bottom 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
-.chart-logo img { height: 30px; width: auto; filter: drop-shadow(0 2px 6px rgba(0, 10, 42, 0.45)); }
+.chart-logo .rocket img { height: 30px; }
 .chart-pts { font-weight: 800; font-size: 0.95rem; margin-bottom: 2px; font-variant-numeric: tabular-nums; }
 .chart-skip { position: absolute; bottom: 4px; color: var(--muted); }
 .chart-labels { display: flex; margin-left: 34px; }
 .chart-labels span { flex: 1; text-align: center; color: var(--muted); font-size: 0.85rem; }
+
+/* ---- Rocket: the DE logo with exhaust coming out of the bottom ---- */
+.rocket { position: relative; display: inline-flex; flex-direction: column; align-items: center; }
+.rocket img { height: 34px; width: auto; position: relative; z-index: 1; filter: drop-shadow(0 2px 6px rgba(0, 10, 42, 0.45)); }
+.flame {
+  position: absolute; top: calc(100% - 3px); left: 50%;
+  width: 16px; height: 22px; transform-origin: 50% 0;
+  border-radius: 50% 50% 50% 50% / 25% 25% 75% 75%;
+  background: radial-gradient(ellipse at 50% 10%, #fff7d6 0%, #ffd166 30%, #ff8a3d 60%, rgba(255, 70, 40, 0) 80%);
+  filter: blur(0.4px);
+  animation: flame-flicker 0.11s ease-in-out infinite alternate;
+  transition: height 0.4s ease, width 0.4s ease;
+}
+.flame-core {
+  position: absolute; top: 0; left: 50%; transform: translateX(-50%);
+  width: 6px; height: 55%; border-radius: 50% 50% 50% 50% / 30% 30% 70% 70%;
+  background: linear-gradient(#ffffff, rgba(255, 247, 214, 0));
+}
+/* Full thrust while climbing. */
+.rising .flame { width: 20px; height: 52px; }
+@keyframes flame-flicker {
+  from { transform: translateX(-50%) scale(0.9, 0.82); opacity: 0.85; }
+  to { transform: translateX(-50%) scale(1.06, 1.12); opacity: 1; }
+}
+/* Warmer exhaust trail behind the rocket. */
+.meter-trail { background: linear-gradient(to top, rgba(255, 138, 61, 0), rgba(255, 209, 102, 0.85)); width: 5px; left: 21px; }
+.chart-line { background: linear-gradient(to top, rgba(255, 138, 61, 0), rgba(255, 209, 102, 0.85)); }
+@media (prefers-reduced-motion: reduce) {
+  .flame { animation: none; }
+  .meter-logo, .meter-trail, .chart-logo, .chart-line { transition: none; }
+}
