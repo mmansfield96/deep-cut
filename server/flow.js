@@ -27,6 +27,7 @@ export function startGame(room, broadcast) {
   room.questionIndex = -1;
   for (const p of room.players.values()) {
     p.score = 0;
+    p.history = [];
     p.activeFrom = 0; // everyone in the room plays from the first question
   }
   room.round = null;
@@ -86,6 +87,11 @@ function applyRoundScores(room) {
   room.round.earned = earned;
   for (const p of room.players.values()) {
     p.score = (room.round.before.get(p.id) ?? p.score) + (earned.get(p.id) ?? 0);
+    // Points per question, for the chart on the final screen.
+    if (isPlaying(room, p)) {
+      p.history ||= [];
+      p.history[room.questionIndex] = earned.get(p.id) ?? 0;
+    }
   }
 }
 

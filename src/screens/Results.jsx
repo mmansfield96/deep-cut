@@ -1,6 +1,7 @@
 import { useServerNow } from '../clock.js';
 import { socket } from '../socket.js';
 import Scoreboard from './Scoreboard.jsx';
+import RarityMeter from './RarityMeter.jsx';
 
 const UNIQUE_BONUS = 25;
 
@@ -13,6 +14,8 @@ export default function Results({ state, playerId }) {
   const isLast = state.questionIndex + 1 >= state.totalQuestions;
   const judge = (groupId, decision) => socket.emit('judgeAnswer', { groupId, decision });
   const secondsLeft = Math.max(0, Math.ceil((state.resultsEndAt - now) / 1000));
+  const myGroup = groups.find((g) => g.players.some((p) => p.id === playerId));
+  const playedThisRound = !state.players.find((p) => p.id === playerId)?.waiting;
 
   return (
     <main className="screen question results">
@@ -21,7 +24,8 @@ export default function Results({ state, playerId }) {
       <p className="tagline center-text" role="status">
         {isLast ? 'Final scores' : 'Next question'} in {secondsLeft}…
       </p>
-      <div className="results-layout">
+      <div className={playedThisRound ? 'results-layout with-meter' : 'results-layout'}>
+        {playedThisRound && <RarityMeter group={myGroup} questionIndex={state.questionIndex} />}
         <Scoreboard players={state.players} playerId={playerId} />
         <ul className="answer-list results-answers">
           {groups.map((g) => (

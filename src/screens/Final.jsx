@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { socket } from '../socket.js';
 import { rankPlayers } from '../ranking.js';
+import GameChart from './GameChart.jsx';
 
 // The final leaderboard: everyone's total, ranked. Players on the same
 // score share a place. The host can start a new game in the same room.
@@ -30,6 +31,8 @@ export default function Final({ state, playerId }) {
           You finished <strong>#{me.rank}</strong> of {ranked.length} with {me.score} pts.
         </p>
       )}
+
+      {me?.history?.length > 0 && <GameChart history={me.history} />}
 
       <ol className="score-list leaderboard" aria-label="Final scores">
         {ranked.map((p) => (

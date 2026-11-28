@@ -101,8 +101,10 @@ export function publicState(room) {
     code: room.code,
     hostId: room.hostId,
     phase: room.phase,
-    players: [...room.players.values()].map(({ id, name, score, connected, activeFrom }) => ({
+    players: [...room.players.values()].map(({ id, name, score, connected, activeFrom, history }) => ({
       id, name, score, connected, waiting: inGame && activeFrom > room.questionIndex,
+      // Points per question so far (null where they didn't play).
+      history: Array.from({ length: Math.max(0, room.questionIndex + 1) }, (_, i) => history?.[i] ?? null),
     })),
     questionIndex: room.questionIndex,
     totalQuestions: room.prompts.length || QUESTIONS_PER_GAME,

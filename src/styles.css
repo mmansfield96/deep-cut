@@ -225,3 +225,61 @@ button.small.reject { background: rgba(0, 10, 42, 0.35); }
   .question:not(.results):not(.final) .countdown-track { height: 18px; }
   .question:not(.results):not(.final) .countdown-seconds { font-size: 2rem; }
 }
+
+/* ---- Rarity meter: your DE logo rises to your points ---- */
+/* Laptop: your meter | answers | top 5, side by side. */
+@media (min-width: 1100px) {
+  .question:has(.results-layout.with-meter) { max-width: 1240px; }
+  .results-layout.with-meter { display: grid; grid-template-columns: 280px 1fr 280px; align-items: start; }
+  .results-layout.with-meter .meter-panel { grid-column: 1; grid-row: 1; position: sticky; top: 16px; }
+  .results-layout.with-meter .results-answers { grid-column: 2; grid-row: 1; }
+  .results-layout.with-meter .scoreboard { grid-column: 3; grid-row: 1; }
+}
+@media (min-width: 760px) and (max-width: 1099px) {
+  .results-layout.with-meter { display: grid; grid-template-columns: 1fr 1fr; align-items: start; }
+  .results-layout.with-meter .results-answers { grid-column: 1 / -1; }
+}
+.meter-panel { display: flex; flex-direction: column; gap: 6px; }
+.meter-answer { margin: 0; font-size: 1.3rem; font-weight: 800; overflow-wrap: anywhere; }
+.meter { padding: 18px 0 10px; }
+.meter-scale { position: relative; height: 240px; margin-left: 34px; margin-right: 96px; border-left: 2px solid rgba(255, 255, 255, 0.35); }
+.meter-mark { position: absolute; left: -34px; right: -96px; height: 0; border-top: 1px dashed rgba(255, 255, 255, 0.18); }
+.meter-num { position: absolute; left: 0; top: -0.6em; width: 28px; text-align: right; font-size: 0.75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.meter-tier { position: absolute; right: 0; top: -0.6em; font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
+.meter-bonus-zone { position: absolute; left: 0; right: -96px; background: rgba(255, 209, 102, 0.16); }
+.meter-bonus-zone span { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 0.68rem; color: #ffd166; }
+.meter-mark:last-of-type .meter-tier { display: none; }
+.meter-trail {
+  position: absolute; left: 22px; bottom: 0; width: 4px; border-radius: 4px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.15), #ffffff);
+  transition: height 2s cubic-bezier(0.33, 0.1, 0.25, 1);
+}
+.meter-logo {
+  position: absolute; left: 6px; transform: translateY(50%);
+  display: flex; align-items: center; gap: 8px;
+  transition: bottom 2s cubic-bezier(0.33, 0.1, 0.25, 1);
+}
+.meter-logo img { height: 34px; width: auto; filter: drop-shadow(0 2px 6px rgba(0, 10, 42, 0.45)); }
+.meter-points { font-weight: 800; font-size: 1.2rem; font-variant-numeric: tabular-nums; }
+.meter-caption { margin: 0; color: var(--muted); font-size: 0.95rem; }
+
+/* ---- Final screen: your game, question by question ---- */
+.chart-area { position: relative; height: 200px; margin: 18px 0 6px 34px; border-left: 2px solid rgba(255, 255, 255, 0.35); }
+.chart-grid { position: absolute; left: 0; right: 0; height: 0; border-top: 1px dashed rgba(255, 255, 255, 0.18); }
+.chart-grid span { position: absolute; left: -34px; top: -0.6em; width: 28px; text-align: right; font-size: 0.75rem; color: var(--muted); }
+.chart-columns { position: absolute; inset: 0; display: flex; }
+.chart-col { position: relative; flex: 1; display: flex; justify-content: center; }
+.chart-line {
+  position: absolute; bottom: 0; width: 3px; border-radius: 3px;
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.15), #ffffff);
+  transition: height 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.chart-logo {
+  position: absolute; transform: translateY(50%); display: flex; flex-direction: column; align-items: center;
+  transition: bottom 1.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.chart-logo img { height: 30px; width: auto; filter: drop-shadow(0 2px 6px rgba(0, 10, 42, 0.45)); }
+.chart-pts { font-weight: 800; font-size: 0.95rem; margin-bottom: 2px; font-variant-numeric: tabular-nums; }
+.chart-skip { position: absolute; bottom: 4px; color: var(--muted); }
+.chart-labels { display: flex; margin-left: 34px; }
+.chart-labels span { flex: 1; text-align: center; color: var(--muted); font-size: 0.85rem; }
