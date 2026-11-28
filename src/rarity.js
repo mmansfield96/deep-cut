@@ -10,10 +10,10 @@ export const TIERS = [
   { min: 40, label: 'Engineer' }, // ordinary
   { min: 60, label: 'Engagement Manager' }, // uncommon
   { min: 80, label: 'Partner' }, // rare
-  { min: 100, label: 'Tyler' }, // very rare
+  { min: 100, label: "Tyler's Innovation Station" }, // very rare
 ];
 
-// The label for a rarity score (points before the bonus).
+// The level for a score: wherever the rocket lands on the 0-125 scale.
 export function tierFor(rarity) {
   let tier = TIERS[0];
   for (const t of TIERS) if (rarity >= t.min) tier = t;

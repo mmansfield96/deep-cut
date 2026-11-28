@@ -21,7 +21,8 @@ export default function RarityMeter({ group, questionIndex }) {
   let caption;
   if (!group) caption = 'No answer this round';
   else if (group.status === 'rejected') caption = 'Rejected by the host';
-  else caption = `${tierFor(group.rarity)}${group.unique ? ` + ${UNIQUE_BONUS} only answer` : ''}`;
+  // The level is wherever the rocket lands, bonus included.
+  else caption = `${tierFor(points)}${group.unique ? ` (incl. +${UNIQUE_BONUS} only-answer bonus)` : ''}`;
 
   const marks = [...TIERS.map((t) => t.min), MAX_POINTS];
 

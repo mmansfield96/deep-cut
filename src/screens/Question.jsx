@@ -92,7 +92,7 @@ export default function Question({ state, me, initialAnswer }) {
       )}
       {goFish && (
         <p className="go-fish" role="alert">
-          <strong>Not in word list - go fish.</strong> "{goFish}" didn't count. Try another answer
+          <strong>Try Again - Cannot Launch.</strong> "{goFish}" isn't on the list, so it didn't count. Try another answer
           {locked ? `; "${locked}" still stands until you lock in a new one.` : ' before time runs out.'}
         </p>
       )}
