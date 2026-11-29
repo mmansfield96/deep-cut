@@ -2,6 +2,7 @@ import { useServerNow } from '../clock.js';
 import { socket } from '../socket.js';
 import Scoreboard from './Scoreboard.jsx';
 import RarityMeter from './RarityMeter.jsx';
+import ScaleExamples from './ScaleExamples.jsx';
 
 const UNIQUE_BONUS = 25;
 
@@ -27,7 +28,8 @@ export default function Results({ state, playerId }) {
       <div className={playedThisRound ? 'results-layout with-meter' : 'results-layout'}>
         {playedThisRound && <RarityMeter group={myGroup} questionIndex={state.questionIndex} />}
         <Scoreboard players={state.players} playerId={playerId} />
-        <ul className="answer-list results-answers">
+        <div className="results-answers">
+        <ul className="answer-list">
           {groups.map((g) => (
             <AnswerRow key={g.id} group={g} playerId={playerId} isHost={isHost} judge={judge} />
           ))}
@@ -41,6 +43,8 @@ export default function Results({ state, playerId }) {
             </li>
           )}
         </ul>
+        <ScaleExamples examples={state.examples} />
+        </div>
       </div>
     </main>
   );

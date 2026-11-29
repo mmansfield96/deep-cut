@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { TIERS, MAX_POINTS, UNIQUE_BONUS, tierFor, toPercent } from '../rarity.js';
+import { TIERS, UNIQUE_BONUS, tierFor, toPercent } from '../rarity.js';
 
 // After each question: your DE logo blasts off like a rocket and climbs the
 // scale to the points your answer earned. Rarer answers climb higher.
@@ -24,7 +24,6 @@ export default function RarityMeter({ group, questionIndex }) {
   // The level is wherever the rocket lands, bonus included.
   else caption = `${tierFor(points)}${group.unique ? ` (incl. +${UNIQUE_BONUS} only-answer bonus)` : ''}`;
 
-  const marks = [...TIERS.map((t) => t.min), MAX_POINTS];
 
   return (
     <section className="panel meter-panel" aria-label={`Your answer scored ${points} points`}>
@@ -32,12 +31,10 @@ export default function RarityMeter({ group, questionIndex }) {
       <p className="meter-answer">{group ? group.answer : '-'}</p>
       <div className="meter">
         <div className="meter-scale">
-          {marks.map((m) => (
-            <div key={m} className="meter-mark" style={{ bottom: `${toPercent(m)}%` }}>
-              <span className="meter-num">{m}</span>
-              <span className="meter-tier">
-                {m === MAX_POINTS ? 'Max' : TIERS.find((t) => t.min === m).label}
-              </span>
+          {TIERS.map((t) => (
+            <div key={t.min} className="meter-mark" style={{ bottom: `${toPercent(t.min)}%` }}>
+              <span className="meter-num">{t.min}</span>
+              <span className="meter-tier">{t.label}</span>
             </div>
           ))}
           <div className="meter-bonus-zone" style={{ bottom: `${toPercent(100)}%`, height: `${100 - toPercent(100)}%` }}>

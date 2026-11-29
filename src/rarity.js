@@ -10,7 +10,8 @@ export const TIERS = [
   { min: 40, label: 'Engineer' }, // ordinary
   { min: 60, label: 'Engagement Manager' }, // uncommon
   { min: 80, label: 'Partner' }, // rare
-  { min: 100, label: "Tyler's Innovation Station" }, // very rare
+  { min: 100, label: 'Design' }, // very rare
+  { min: 125, label: "Tyler's Innovation Station" }, // the top: very rare and nobody else said it
 ];
 
 // The level for a score: wherever the rocket lands on the 0-125 scale.

@@ -248,7 +248,6 @@ button.small.reject { background: rgba(0, 10, 42, 0.35); }
 .meter-tier { position: absolute; right: 0; top: -0.6em; font-size: 0.72rem; color: var(--muted); white-space: nowrap; }
 .meter-bonus-zone { position: absolute; left: 0; right: -156px; background: rgba(255, 209, 102, 0.16); }
 .meter-bonus-zone span { position: absolute; right: 4px; top: 50%; transform: translateY(-50%); font-size: 0.68rem; color: #ffd166; }
-.meter-mark:last-of-type .meter-tier { display: none; }
 .meter-trail {
   position: absolute; left: 22px; bottom: 0; width: 4px; border-radius: 4px;
   background: linear-gradient(to top, rgba(255, 255, 255, 0.15), #ffffff);
@@ -314,3 +313,15 @@ button.small.reject { background: rgba(0, 10, 42, 0.35); }
   .flame { animation: none; }
   .meter-logo, .meter-trail, .chart-logo, .chart-line { transition: none; }
 }
+
+/* ---- What scores where ---- */
+.results-answers { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.example-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.example-list li { display: grid; grid-template-columns: 250px 1fr; gap: 10px; align-items: baseline; padding: 8px 10px; border-radius: 10px; background: rgba(255, 255, 255, 0.07); }
+.example-tier { font-weight: 700; display: flex; align-items: baseline; gap: 6px; }
+.example-min { font-weight: 400; font-size: 0.75rem; color: var(--muted); }
+.example-answers { display: flex; flex-wrap: wrap; gap: 6px; }
+.example-chip { background: rgba(255, 255, 255, 0.16); border-radius: 999px; padding: 2px 10px; font-size: 0.9rem; }
+.example-pts { color: var(--muted); font-size: 0.78rem; margin-left: 2px; }
+.example-note { color: var(--muted); font-size: 0.88rem; font-style: italic; }
+.example-foot { margin: 10px 0 0; color: var(--muted); font-size: 0.85rem; }

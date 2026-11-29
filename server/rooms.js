@@ -7,6 +7,7 @@ const ROOM_IDLE_LIMIT_MS = 2 * 60 * 60 * 1000; // delete after 2 hours of no act
 const MAX_NAME_LENGTH = 20;
 const MAX_PLAYERS = 50;
 import { QUESTIONS_PER_GAME } from './config.js';
+import { cachedExamples } from './examples.js';
 
 // Letters and numbers that are hard to mix up when read aloud (no O/0, I/1, etc.).
 const CODE_CHARS = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
@@ -115,6 +116,8 @@ export function publicState(room) {
     answeredCount: playing.filter((p) => room.answers.has(p.id)).length,
     playingCount: playing.length,
     results: room.phase === 'results' && room.round ? resultsView(room, playing) : null,
+    // Example answers for each rung of the scale, shown with the results.
+    examples: room.phase === 'results' ? cachedExamples(room.prompts[room.questionIndex]) : null,
   };
 }
 
