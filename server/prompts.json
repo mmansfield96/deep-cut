@@ -54,7 +54,47 @@
       "Spectre",
       "No Time to Die",
       "Never Say Never Again"
-    ]
+    ],
+    "tiers": {
+      "Analyst": [
+        "GoldenEye",
+        "Goldfinger",
+        "Casino Royale",
+        "From Russia with Love",
+        "Skyfall",
+        "On Her Majesty's Secret Service",
+        "The Spy Who Loved Me",
+        "Dr. No"
+      ],
+      "Consultant": [
+        "Thunderball",
+        "Live and Let Die",
+        "The Living Daylights",
+        "For Your Eyes Only",
+        "Licence to Kill",
+        "You Only Live Twice"
+      ],
+      "Engineer": [
+        "Tomorrow Never Dies",
+        "Octopussy",
+        "No Time to Die",
+        "Spectre",
+        "The World Is Not Enough"
+      ],
+      "Engagement Manager": [
+        "Quantum of Solace",
+        "The Man with the Golden Gun",
+        "A View to a Kill"
+      ],
+      "Partner": [
+        "Diamonds Are Forever",
+        "Die Another Day",
+        "Never Say Never Again"
+      ],
+      "Design": [
+        "Moonraker"
+      ]
+    }
   },
   {
     "id": 2,

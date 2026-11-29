@@ -2,7 +2,7 @@
 // ends; browsers only draw a countdown to the times it sends them.
 import fs from 'node:fs';
 import { QUESTIONS_PER_GAME, GET_READY_MS, QUESTION_MS, RESULTS_MS, GRACE_MS, MAX_ANSWER_LENGTH } from './config.js';
-import { scoreRound, groupPoints, answerRarity, findInList } from './scoring.js';
+import { scoreRound, groupPoints, answerRarity, findInList, fixedPointsFor } from './scoring.js';
 import { isPlaying, touch } from './rooms.js';
 
 const ALL_PROMPTS = JSON.parse(fs.readFileSync(new URL('./prompts.json', import.meta.url), 'utf8'));
@@ -57,7 +57,10 @@ function showResults(room, broadcast) {
   // Only answers from players taking part in this question count.
   const counted = new Map([...room.answers].filter(([id]) => isPlaying(room, room.players.get(id))));
   room.round = {
-    groups: scoreRound(counted, { fromList: Boolean(room.prompts[room.questionIndex]?.answers) }),
+    groups: scoreRound(counted, {
+      fromList: Boolean(room.prompts[room.questionIndex]?.answers),
+      fixedPoints: fixedPointsFor(room.prompts[room.questionIndex]),
+    }),
     // Everyone's total before this round, so a host rejection can be re-applied.
     before: new Map([...room.players.values()].map((p) => [p.id, p.score])),
   };

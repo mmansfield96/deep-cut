@@ -116,11 +116,34 @@ export function findInList(text, list) {
   return null;
 }
 
+// Rarity points for each level, when a prompt sets its answers' levels by hand
+// in prompts.json ("tiers"). Design + the only-answer bonus = 125, the top.
+export const TIER_POINTS = {
+  Analyst: 10,
+  Consultant: 30,
+  Engineer: 50,
+  'Engagement Manager': 70,
+  Partner: 90,
+  Design: 100,
+};
+
+// For a prompt with hand-set levels: a map of answer -> rarity points.
+// Answers are matched the same forgiving way as players' answers.
+export function fixedPointsFor(prompt) {
+  if (!prompt?.tiers) return null;
+  const map = new Map();
+  for (const [tier, names] of Object.entries(prompt.tiers)) {
+    if (!(tier in TIER_POINTS)) throw new Error(`Unknown level "${tier}" in prompts.json for "${prompt.text}"`);
+    for (const name of names) map.set(cleanAnswer(name), TIER_POINTS[tier]);
+  }
+  return map;
+}
+
 // Groups matching answers and scores each group.
 // answers: Map of playerId -> text. With fromList, answers are names from the
 // prompt's own list, so a name missing from the word file counts as very rare.
 // Returns a list of groups.
-export function scoreRound(answers, { fromList = false } = {}) {
+export function scoreRound(answers, { fromList = false, fixedPoints = null } = {}) {
   const entries = [...answers.entries()].map(([playerId, text]) => ({ playerId, text, words: matchWords(text) }));
   const groups = [];
   for (const entry of entries) {
@@ -133,20 +156,26 @@ export function scoreRound(answers, { fromList = false } = {}) {
     const counts = new Map();
     for (const m of g.members) counts.set(m.text, (counts.get(m.text) || 0) + 1);
     const spellings = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t);
+    // Hand-set level from prompts.json, if this prompt has them.
+    const fixed = fixedPoints?.get(cleanAnswer(spellings[0]));
     let rarity = { unknown: true };
-    for (const s of spellings) {
-      rarity = answerRarity(s);
-      if (!rarity.unknown) break;
+    if (fixed !== undefined) rarity = { points: fixed };
+    else {
+      for (const s of spellings) {
+        rarity = answerRarity(s);
+        if (!rarity.unknown) break;
+      }
+      if (rarity.unknown && fromList) rarity = { zipf: 1 }; // e.g. "3x3 basketball": 100 points
+      if (!rarity.unknown) rarity = { zipf: rarity.zipf, points: rarityPoints(rarity.zipf) };
     }
-    if (rarity.unknown && fromList) rarity = { zipf: 1 }; // e.g. "3x3 basketball": 100 points
     const unique = g.members.length === 1;
     return {
       id: `g${index}`,
       display: spellings[0],
       playerIds: g.members.map((m) => m.playerId),
       unique,
-      zipf: rarity.unknown ? null : rarity.zipf,
-      rarity: rarity.unknown ? null : rarityPoints(rarity.zipf),
+      zipf: rarity.zipf ?? null,
+      rarity: rarity.unknown ? null : rarity.points,
       // Answers are checked against the word list when submitted, so an
       // unknown word here is unusual; it simply scores 0.
       status: rarity.unknown ? 'rejected' : 'auto',
