@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import { QUESTIONS_PER_GAME, GET_READY_MS, QUESTION_MS, RESULTS_MS, GRACE_MS, MAX_ANSWER_LENGTH } from './config.js';
 import { scoreRound, groupPoints, answerRarity, findInList, fixedPointsFor } from './scoring.js';
+import { examplesFor } from './examples.js';
 import { isPlaying, touch } from './rooms.js';
 
 // A prompt marked "listOnly" accepts only the words on its levels ("tiers"):
@@ -65,6 +66,8 @@ function showResults(room, broadcast) {
       fromList: Boolean(room.prompts[room.questionIndex]?.answers),
       fixedPoints: fixedPointsFor(room.prompts[room.questionIndex]),
     }),
+    // Example answers for each rung, picked fresh for this round.
+    examples: examplesFor(room.prompts[room.questionIndex]),
     // Everyone's total before this round, so a host rejection can be re-applied.
     before: new Map([...room.players.values()].map((p) => [p.id, p.score])),
   };
