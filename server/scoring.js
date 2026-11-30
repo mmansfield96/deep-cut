@@ -127,16 +127,24 @@ export const TIER_POINTS = {
   Design: 100,
 };
 
-// For a prompt with hand-set levels: a map of answer -> rarity points.
-// Answers are matched the same forgiving way as players' answers.
+// For a prompt with hand-set levels: something that finds an answer's rarity
+// points, matched the same forgiving way as players' answers (capitals,
+// accents, plurals, one-letter typos). get(text) returns undefined if the
+// answer has no hand-set level.
 export function fixedPointsFor(prompt) {
   if (!prompt?.tiers) return null;
-  const map = new Map();
+  const entries = [];
   for (const [tier, names] of Object.entries(prompt.tiers)) {
     if (!(tier in TIER_POINTS)) throw new Error(`Unknown level "${tier}" in prompts.json for "${prompt.text}"`);
-    for (const name of names) map.set(cleanAnswer(name), TIER_POINTS[tier]);
+    for (const name of names) entries.push({ name, words: matchWords(name), points: TIER_POINTS[tier] });
   }
-  return map;
+  return {
+    entries,
+    get(text) {
+      const words = matchWords(text);
+      return entries.find((e) => answersMatch(words, e.words))?.points;
+    },
+  };
 }
 
 // Groups matching answers and scores each group.
@@ -157,7 +165,7 @@ export function scoreRound(answers, { fromList = false, fixedPoints = null } = {
     for (const m of g.members) counts.set(m.text, (counts.get(m.text) || 0) + 1);
     const spellings = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([t]) => t);
     // Hand-set level from prompts.json, if this prompt has them.
-    const fixed = fixedPoints?.get(cleanAnswer(spellings[0]));
+    const fixed = fixedPoints?.get(spellings[0]);
     let rarity = { unknown: true };
     if (fixed !== undefined) rarity = { points: fixed };
     else {
