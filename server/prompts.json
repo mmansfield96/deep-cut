@@ -164,7 +164,9 @@
         "Despicable Me",
         "Ice Age",
         "Cars",
-        "Men in Black"
+        "Men in Black",
+        "Superman",
+        "Avatar"
       ],
       "Consultant": [
         "Die Hard",
@@ -199,7 +201,21 @@
         "The Hangover",
         "Hotel Transylvania",
         "Paddington",
-        "Fantastic Beasts"
+        "Fantastic Beasts",
+        "Jumanji",
+        "Creed",
+        "Godzilla",
+        [
+          "King Kong",
+          "Kong"
+        ],
+        "Ant-Man",
+        "Deadpool",
+        "Venom",
+        [
+          "The Chronicles of Narnia",
+          "Narnia"
+        ]
       ],
       "Engineer": [
         "Rambo",
@@ -236,7 +252,28 @@
         "Step Up",
         "The Expendables",
         "Now You See Me",
-        "Kingsman"
+        "Kingsman",
+        "Charlie's Angels",
+        "Wolverine",
+        "The Equalizer",
+        "The Smurfs",
+        [
+          "Alvin and the Chipmunks",
+          "Chipmunks"
+        ],
+        "Scooby-Doo",
+        "Spy Kids",
+        [
+          "Diary of a Wimpy Kid",
+          "Wimpy Kid"
+        ],
+        "Jackass",
+        "Magic Mike",
+        "Bridget Jones",
+        [
+          "High School Musical",
+          "HSM"
+        ]
       ],
       "Engagement Manager": [
         "Friday the 13th",
@@ -256,7 +293,42 @@
         "Beverly Hills Cop",
         "Taken",
         "Resident Evil",
-        "The Purge"
+        "The Purge",
+        [
+          "The Lego Movie",
+          "Lego"
+        ],
+        [
+          "Pokémon",
+          "Pokemon"
+        ],
+        [
+          "The Muppets",
+          "Muppets"
+        ],
+        "Garfield",
+        [
+          "Hannibal Lecter",
+          "Hannibal",
+          "The Silence of the Lambs"
+        ],
+        "The Exorcist",
+        [
+          "The Texas Chainsaw Massacre",
+          "Texas Chain Saw Massacre"
+        ],
+        [
+          "Child's Play",
+          "Chucky"
+        ],
+        "The Ring",
+        "I Know What You Did Last Summer",
+        "Ace Ventura",
+        "Tron",
+        "RoboCop",
+        "The Transporter",
+        "The Naked Gun",
+        "The Santa Clause"
       ],
       "Partner": [
         "Evil Dead",
@@ -275,7 +347,40 @@
           "Before trilogy"
         ],
         "Underworld",
-        "Blade"
+        "Blade",
+        "Herbie",
+        "Crocodile Dundee",
+        "Big Momma's House",
+        "Death Wish",
+        "Look Who's Talking",
+        [
+          "Honey, I Shrunk the Kids",
+          "Honey I Shrunk the Kids"
+        ],
+        "Hellraiser",
+        "Candyman",
+        "Leprechaun",
+        "Highlander",
+        "The Crow",
+        "Major League",
+        "Ip Man",
+        "Infernal Affairs",
+        [
+          "Dollars Trilogy",
+          "Man with No Name",
+          "The Man with No Name Trilogy"
+        ],
+        [
+          "Mexico Trilogy",
+          "El Mariachi",
+          "Mariachi Trilogy"
+        ],
+        "The Grudge",
+        [
+          "National Lampoon's Vacation",
+          "Vacation",
+          "National Lampoon"
+        ]
       ],
       "Design": [
         [
