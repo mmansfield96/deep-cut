@@ -12,7 +12,7 @@ export default function ScaleExamples({ examples }) {
         {rows.map((tier) => {
           const rung = examples.find((r) => r.min === tier.min);
           let body;
-          if (tier.min === 125) body = <span className="example-note">Any Design answer that nobody else gave</span>;
+          if (tier.min === 125) body = <span className="example-note">Design Tier + Single Answer Bonus</span>;
           else if (!rung || rung.examples.length === 0) body = <span className="example-note">No answers reach this on rarity alone</span>;
           else body = rung.examples.map((e) => (
             <span key={e.answer} className="example-chip">{e.answer} <span className="example-pts">{e.points}</span></span>
