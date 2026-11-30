@@ -5,7 +5,11 @@ import { QUESTIONS_PER_GAME, GET_READY_MS, QUESTION_MS, RESULTS_MS, GRACE_MS, MA
 import { scoreRound, groupPoints, answerRarity, findInList, fixedPointsFor } from './scoring.js';
 import { isPlaying, touch } from './rooms.js';
 
-const ALL_PROMPTS = JSON.parse(fs.readFileSync(new URL('./prompts.json', import.meta.url), 'utf8'));
+// A prompt marked "listOnly" accepts only the words on its levels ("tiers"):
+// those become its answer list, so anything else is refused.
+const ALL_PROMPTS = JSON.parse(fs.readFileSync(new URL('./prompts.json', import.meta.url), 'utf8')).map((p) =>
+  p.listOnly && !p.answers && p.tiers ? { ...p, answers: Object.values(p.tiers).flat() } : p
+);
 
 function pickPrompts(count) {
   const shuffled = [...ALL_PROMPTS];
