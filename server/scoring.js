@@ -73,8 +73,10 @@ function wordsMatch(a, b) {
 }
 
 export function answersMatch(wordsA, wordsB) {
-  if (wordsA.length !== wordsB.length || wordsA.length === 0) return false;
-  return wordsA.every((w, k) => wordsMatch(w, wordsB[k]));
+  if (wordsA.length === 0 || wordsB.length === 0) return false;
+  if (wordsA.length === wordsB.length && wordsA.every((w, k) => wordsMatch(w, wordsB[k]))) return true;
+  // Ignore spacing too: "coup d etat" = "coup d'etat", "fengshui" = "feng shui".
+  return wordsMatch(wordsA.join(''), wordsB.join(''));
 }
 
 // Zipf score for one word, trying the plural-free form too. null = not in the file.
