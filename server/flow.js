@@ -136,7 +136,9 @@ export function submitAnswer(room, playerId, rawText) {
   if (list) {
     answer = findInList(text, list); // stored under its proper name
     if (!answer) return { notInWordList: true };
-  } else if (!isInWordList(text)) {
+  } else if (!isInWordList(text) && fixedPointsFor(room.prompts[room.questionIndex])?.get(text) === undefined) {
+    // Words you've put on a level in prompts.json always count, even if the
+    // general word list doesn't have them.
     return { notInWordList: true };
   }
   room.answers.set(playerId, answer); // the last one submitted counts
