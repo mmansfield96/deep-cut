@@ -6,6 +6,6 @@ const num = (name, fallback) => Number(process.env[name]) || fallback;
 export const QUESTIONS_PER_GAME = num('DEEPCUT_QUESTIONS', 5);
 export const GET_READY_MS = num('DEEPCUT_GET_READY_MS', 3000); // "Get ready" lead-in
 export const QUESTION_MS = num('DEEPCUT_QUESTION_MS', 20000); // answer time
-export const RESULTS_MS = num('DEEPCUT_RESULTS_MS', 10000); // results screen countdown
+export const RESULTS_MS = num('DEEPCUT_RESULTS_MS', 15000); // results screen countdown
 export const GRACE_MS = 500; // late answers allowed after the clock hits zero
 export const MAX_ANSWER_LENGTH = 60;
