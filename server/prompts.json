@@ -98,46 +98,195 @@
   },
   {
     "id": 2,
-    "text": "Name a country that has hosted the World Cup",
-    "answers": [
-      "Uruguay",
-      "Italy",
-      "France",
-      "Brazil",
-      "Switzerland",
-      "Sweden",
-      "Chile",
-      "England",
-      "Mexico",
-      [
-        "Germany",
-        "West Germany"
+    "text": "Name a series with at least three movies",
+    "listOnly": true,
+    "tiers": {
+      "Analyst": [
+        "Star Wars",
+        "Harry Potter",
+        [
+          "The Lord of the Rings",
+          "LOTR"
+        ],
+        "Toy Story",
+        [
+          "Jurassic Park",
+          "Jurassic World"
+        ],
+        [
+          "Fast & Furious",
+          "Fast and Furious",
+          "The Fast and the Furious",
+          "Fast and the Furious"
+        ],
+        [
+          "The Avengers",
+          "Avengers",
+          "Marvel",
+          "Marvel Cinematic Universe",
+          "MCU"
+        ],
+        [
+          "Pirates of the Caribbean",
+          "Pirates"
+        ],
+        "Shrek",
+        "The Hunger Games",
+        [
+          "Spider-Man",
+          "Spiderman"
+        ],
+        [
+          "Batman",
+          "The Dark Knight",
+          "Dark Knight"
+        ],
+        [
+          "James Bond",
+          "Bond",
+          "007"
+        ],
+        [
+          "Mission: Impossible",
+          "Mission Impossible"
+        ],
+        "Indiana Jones",
+        "Rocky",
+        "Star Trek",
+        "Transformers",
+        "Twilight",
+        "The Matrix",
+        [
+          "Back to the Future",
+          "BTTF"
+        ],
+        "The Godfather",
+        "Despicable Me",
+        "Ice Age",
+        "Cars",
+        "Men in Black"
       ],
-      "Argentina",
-      "Spain",
-      [
-        "United States",
-        "USA",
-        "US",
-        "America",
-        "United States of America",
-        "U.S.A.",
-        "U.S."
+      "Consultant": [
+        "Die Hard",
+        "Terminator",
+        [
+          "Alien",
+          "Aliens"
+        ],
+        "Home Alone",
+        "X-Men",
+        "John Wick",
+        "Saw",
+        "Scream",
+        "Halloween",
+        "The Hobbit",
+        "Iron Man",
+        "Captain America",
+        "Thor",
+        [
+          "Guardians of the Galaxy",
+          "Guardians"
+        ],
+        "Ghostbusters",
+        [
+          "The Karate Kid",
+          "Karate Kid"
+        ],
+        "Madagascar",
+        "Kung Fu Panda",
+        "How to Train Your Dragon",
+        "Night at the Museum",
+        "The Hangover",
+        "Hotel Transylvania",
+        "Paddington",
+        "Fantastic Beasts"
       ],
-      [
-        "South Korea",
-        "Korea",
-        "Republic of Korea"
+      "Engineer": [
+        "Rambo",
+        "Lethal Weapon",
+        [
+          "Bourne",
+          "Jason Bourne",
+          "The Bourne Identity"
+        ],
+        [
+          "Ocean's",
+          "Ocean's Eleven",
+          "Ocean's 11"
+        ],
+        "Austin Powers",
+        [
+          "Meet the Parents",
+          "Meet the Fockers"
+        ],
+        "Pitch Perfect",
+        "Jaws",
+        "Predator",
+        "Rush Hour",
+        "Bad Boys",
+        "Divergent",
+        "The Maze Runner",
+        [
+          "Fifty Shades",
+          "Fifty Shades of Grey",
+          "50 Shades"
+        ],
+        "Scary Movie",
+        "American Pie",
+        "Step Up",
+        "The Expendables",
+        "Now You See Me",
+        "Kingsman"
       ],
-      "Japan",
-      "South Africa",
-      "Russia",
-      "Qatar",
-      "Canada",
-      "China",
-      "Australia",
-      "New Zealand"
-    ]
+      "Engagement Manager": [
+        "Friday the 13th",
+        [
+          "A Nightmare on Elm Street",
+          "Nightmare on Elm Street",
+          "Freddy Krueger"
+        ],
+        "Planet of the Apes",
+        "Mad Max",
+        "The Mummy",
+        "Police Academy",
+        "The Conjuring",
+        "Insidious",
+        "Final Destination",
+        "Paranormal Activity",
+        "Beverly Hills Cop",
+        "Taken",
+        "Resident Evil",
+        "The Purge"
+      ],
+      "Partner": [
+        "Evil Dead",
+        "The Pink Panther",
+        "Dirty Harry",
+        "Tremors",
+        [
+          "Bill & Ted",
+          "Bill and Ted"
+        ],
+        "Smokey and the Bandit",
+        "The Mighty Ducks",
+        [
+          "The Before Trilogy",
+          "Before Sunrise",
+          "Before trilogy"
+        ],
+        "Underworld",
+        "Blade"
+      ],
+      "Design": [
+        [
+          "Three Flavours Cornetto",
+          "Cornetto Trilogy",
+          "Cornetto",
+          "Three Flavors Cornetto",
+          "Blood and Ice Cream"
+        ]
+      ]
+    }
   },
   {
     "id": 3,

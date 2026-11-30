@@ -138,7 +138,11 @@ export function fixedPointsFor(prompt) {
   const entries = [];
   for (const [tier, names] of Object.entries(prompt.tiers)) {
     if (!(tier in TIER_POINTS)) throw new Error(`Unknown level "${tier}" in prompts.json for "${prompt.text}"`);
-    for (const name of names) entries.push({ name, words: matchWords(name), points: TIER_POINTS[tier] });
+    // An entry is a name, or [name, other spellings...] like the answer lists.
+    for (const item of names) {
+      const [name, ...others] = Array.isArray(item) ? item : [item];
+      for (const spelling of [name, ...others]) entries.push({ name, words: matchWords(spelling), points: TIER_POINTS[tier] });
+    }
   }
   return {
     entries,
