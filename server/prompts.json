@@ -166,7 +166,22 @@
         "Cars",
         "Men in Black",
         "Superman",
-        "Avatar"
+        "Avatar",
+        [
+          "Sonic the Hedgehog",
+          "Sonic"
+        ],
+        [
+          "Teenage Mutant Ninja Turtles",
+          "Ninja Turtles",
+          "TMNT"
+        ],
+        "Fantastic Four",
+        "The Lion King",
+        "Trolls",
+        "A Quiet Place",
+        "Lilo & Stitch",
+        "Winnie the Pooh"
       ],
       "Consultant": [
         "Die Hard",
@@ -215,7 +230,34 @@
         [
           "The Chronicles of Narnia",
           "Narnia"
-        ]
+        ],
+        "Dumb and Dumber",
+        "Jack Ryan",
+        "28 Days Later",
+        "Hellboy",
+        "Power Rangers",
+        "Johnny English",
+        "Stuart Little",
+        "Beethoven",
+        "Free Willy",
+        "Dr. Dolittle",
+        "Tarzan",
+        "Zorro",
+        "G.I. Joe",
+        [
+          "The Girl with the Dragon Tattoo",
+          "Millennium"
+        ],
+        "Annabelle",
+        "Aladdin",
+        "The Little Mermaid",
+        [
+          "Harold & Kumar",
+          "Harold and Kumar"
+        ],
+        "Monty Python",
+        "Cloverfield",
+        "Dune"
       ],
       "Engineer": [
         "Rambo",
@@ -273,7 +315,36 @@
         [
           "High School Musical",
           "HSM"
-        ]
+        ],
+        "The Punisher",
+        [
+          "The Chronicles of Riddick",
+          "Riddick",
+          "Pitch Black"
+        ],
+        "Tinker Bell",
+        "Bring It On",
+        "Sharknado",
+        "The Kissing Booth",
+        "To All the Boys I've Loved Before",
+        "After",
+        "Hostel",
+        "Pet Sematary",
+        "The Omen",
+        "Poltergeist",
+        "Air Bud",
+        "Asterix",
+        "Dragon Ball",
+        "Cheaper by the Dozen",
+        "Cats & Dogs",
+        "Universal Soldier",
+        "Kickboxer",
+        "Mortal Kombat",
+        [
+          "Tomb Raider",
+          "Lara Croft"
+        ],
+        "The NeverEnding Story"
       ],
       "Engagement Manager": [
         "Friday the 13th",
@@ -328,7 +399,38 @@
         "RoboCop",
         "The Transporter",
         "The Naked Gun",
-        "The Santa Clause"
+        "The Santa Clause",
+        "Jeepers Creepers",
+        "Wrong Turn",
+        "The Hills Have Eyes",
+        "Silent Hill",
+        "Revenge of the Nerds",
+        "Porky's",
+        "The Bad News Bears",
+        "Problem Child",
+        "Bloodsport",
+        "The Scorpion King",
+        "Death Race",
+        "Children of the Corn",
+        [
+          "The Amityville Horror",
+          "Amityville"
+        ],
+        "Psycho",
+        [
+          "Night of the Living Dead",
+          "Living Dead"
+        ],
+        "Anaconda",
+        "Starship Troopers",
+        [
+          "Conan the Barbarian",
+          "Conan"
+        ],
+        "Carry On",
+        "The Land Before Time",
+        "Frankenstein",
+        "The Fly"
       ],
       "Partner": [
         "Evil Dead",
@@ -380,7 +482,50 @@
           "National Lampoon's Vacation",
           "Vacation",
           "National Lampoon"
-        ]
+        ],
+        "Zatoichi",
+        "Lone Wolf and Cub",
+        "Police Story",
+        "Once Upon a Time in China",
+        "Gamera",
+        [
+          "Three Colours",
+          "Three Colors",
+          "Three Colours Trilogy"
+        ],
+        "Vengeance Trilogy",
+        "The Apu Trilogy",
+        "Pusher",
+        "Dhoom",
+        "Krrish",
+        "Golmaal",
+        "Detective Conan",
+        "Doraemon",
+        [
+          "Monsieur Hulot",
+          "Mr. Hulot"
+        ],
+        "Les Visiteurs",
+        "OSS 117",
+        "Don Camillo",
+        "The Human Condition",
+        "The Thin Man",
+        "Ernest",
+        "An American Tail",
+        "Missing in Action",
+        "Re-Animator",
+        "Puppet Master",
+        "Phantasm",
+        "Sleepaway Camp",
+        "The Howling",
+        "Basket Case",
+        "Maniac Cop",
+        "Return of the Living Dead",
+        "Piranha",
+        "Species",
+        "Cube",
+        "American Ninja",
+        "The Delta Force"
       ],
       "Design": [
         [
