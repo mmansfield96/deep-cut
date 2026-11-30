@@ -2052,7 +2052,6 @@
         "Cul-de-sac",
         "Pièce de résistance",
         "Ménage à trois",
-        "Joie de vivre",
         "Haute couture",
         "Crème de la crème",
         "Quid pro quo",
@@ -2095,10 +2094,11 @@
         "Saudade",
         "Toska",
         "Hiraeth",
-        "Meraki"
+        "Meraki",
+        "Torschlusspanik"
       ],
       "Design": [
-        "Torschlusspanik"
+        "Joie de vivre"
       ]
     }
   }
