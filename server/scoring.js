@@ -24,10 +24,16 @@ export function cleanAnswer(text) {
     .normalize('NFKD')
     .replace(/[̀-ͯ]/g, '') // accents: "déjà" -> "deja"
     .toLowerCase()
+    .replace(/(\d)\s*[×x]\s*(\d)/g, '$1x$2') // "4 × 100m" -> "4x100m"
+    .replace(/(\d),(\d)/g, '$1$2') // "1,500m" -> "1500m"
+    .replace(/(\d)\s*(metres|meters|metre|meter)\b/g, '$1m') // "100 metres" -> "100m"
+    .replace(/(\d)\s*(kilograms|kilos|kgs)\b/g, '$1kg')
+    .replace(/\+\s*(\d)/g, ' plus$1') // "+100kg" (heavyweight) stays different from "100kg"
     .replace(/['’]/g, '') // "o'neill" -> "oneill"
     .replace(/[^a-z0-9]+/g, ' ') // other punctuation becomes a space
     .trim()
-    .replace(/^the\s+/, '');
+    .replace(/^the\s+/, '')
+    .replace(/^(mens|womens)\s+/, ''); // "men's 100m sprint" -> "100m sprint"
 }
 
 // Treat simple plurals as the same word. A word can have more than one
@@ -52,6 +58,8 @@ export function matchWords(text) {
 // Only allowed for words longer than 5 letters.
 function oneTypoApart(a, b) {
   if (a === b) return true;
+  // Numbers must match exactly: "100m" is not a typo of "200m".
+  if (a.replace(/\D/g, '') !== b.replace(/\D/g, '')) return false;
   if (a.length <= 5 || b.length <= 5 || Math.abs(a.length - b.length) > 1) return false;
   let i = 0;
   let j = 0;

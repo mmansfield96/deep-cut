@@ -541,152 +541,571 @@
   {
     "id": 3,
     "text": "Name a Summer Olympic sport",
-    "answers": [
-      "Archery",
-      [
-        "Athletics",
-        "Track and field",
-        "Track & field"
-      ],
-      "Badminton",
-      "Basketball",
-      [
-        "3x3 basketball",
-        "3 on 3 basketball"
-      ],
-      "Beach volleyball",
-      "Volleyball",
-      "Boxing",
-      [
-        "Breaking",
-        "Breakdancing",
-        "Breakdance",
-        "Break dancing"
-      ],
-      [
-        "Canoeing",
-        "Canoe",
-        "Canoe slalom",
-        "Canoe sprint"
-      ],
-      [
-        "Kayaking",
-        "Kayak"
-      ],
-      [
-        "Cycling",
-        "Road cycling",
-        "Track cycling",
-        "Bike racing"
-      ],
-      "BMX",
-      [
-        "Mountain biking",
-        "Mountain bike"
-      ],
-      "Diving",
-      [
-        "Equestrian",
-        "Horse riding",
-        "Horse jumping"
-      ],
-      "Dressage",
-      "Show jumping",
-      "Eventing",
-      "Fencing",
-      [
-        "Football",
-        "Soccer"
-      ],
-      "Golf",
-      [
+    "listOnly": true,
+    "tiers": {
+      "Analyst": [
+        [
+          "100m Sprint",
+          "100m"
+        ],
+        "Basketball",
+        [
+          "Football",
+          "Soccer"
+        ],
+        "Tennis Singles",
+        "Marathon",
+        [
+          "200m Sprint",
+          "200m"
+        ],
+        [
+          "100m Freestyle Swimming",
+          "100m Freestyle"
+        ],
+        [
+          "Gymnastics Individual All-Around",
+          "All-Around"
+        ],
+        [
+          "Gymnastics Team All-Around",
+          "Team All-Around"
+        ],
+        [
+          "400m Sprint",
+          "400m"
+        ],
+        "4×100m Relay",
+        "Golf",
+        "Beach Volleyball",
+        [
+          "Indoor Volleyball",
+          "Volleyball"
+        ],
+        [
+          "50m Freestyle Swimming",
+          "50m Freestyle"
+        ],
+        "Long Jump",
+        "High Jump",
+        "Pole Vault",
+        [
+          "800m Running",
+          "800m"
+        ],
+        [
+          "1,500m Running",
+          "1,500m"
+        ],
+        [
+          "5,000m Running",
+          "5,000m"
+        ],
+        [
+          "10,000m Running",
+          "10,000m"
+        ],
+        "110m Hurdles",
+        "100m Hurdles",
+        "400m Hurdles",
+        "4×400m Relay",
+        "Mixed 4×400m Relay",
+        [
+          "Javelin Throw",
+          "Javelin"
+        ],
+        "Shot Put",
+        [
+          "Discus Throw",
+          "Discus"
+        ],
+        "Triple Jump",
+        [
+          "Hammer Throw",
+          "Hammer"
+        ],
+        "Decathlon",
+        "Heptathlon",
+        "Tennis Doubles",
+        "Mixed Tennis Doubles",
+        "Rugby Sevens",
+        "Table Tennis Singles",
+        "Badminton Singles",
+        "Road Cycling Race",
+        "Mountain Bike Cross-Country",
+        "Surfing",
+        "Street Skateboarding",
+        "Park Skateboarding",
+        "BMX Racing",
+        "Triathlon",
+        "Water Polo",
+        [
+          "Field Hockey",
+          "Hockey"
+        ],
+        "3×3 Basketball",
+        [
+          "200m Freestyle Swimming",
+          "200m Freestyle"
+        ],
+        [
+          "400m Freestyle Swimming",
+          "400m Freestyle"
+        ],
+        [
+          "800m Freestyle Swimming",
+          "800m Freestyle"
+        ],
+        [
+          "1,500m Freestyle Swimming",
+          "1,500m Freestyle"
+        ],
+        [
+          "100m Butterfly Swimming",
+          "100m Butterfly"
+        ],
+        [
+          "200m Butterfly Swimming",
+          "200m Butterfly"
+        ],
+        [
+          "100m Breaststroke Swimming",
+          "100m Breaststroke"
+        ],
+        [
+          "200m Breaststroke Swimming",
+          "200m Breaststroke"
+        ],
+        [
+          "100m Backstroke Swimming",
+          "100m Backstroke"
+        ],
+        [
+          "200m Backstroke Swimming",
+          "200m Backstroke"
+        ],
+        [
+          "4×100m Freestyle Swimming Relay",
+          "4×100m Freestyle Relay"
+        ],
+        [
+          "4×200m Freestyle Swimming Relay",
+          "4×200m Freestyle Relay"
+        ],
+        [
+          "Gymnastics Floor Exercise",
+          "Floor Exercise"
+        ],
+        [
+          "Gymnastics Vault",
+          "Vault"
+        ],
+        [
+          "Gymnastics Balance Beam",
+          "Balance Beam"
+        ],
+        [
+          "Gymnastics Uneven Bars",
+          "Uneven Bars"
+        ],
+        [
+          "Gymnastics Pommel Horse",
+          "Pommel Horse"
+        ],
+        [
+          "Gymnastics Rings",
+          "Rings"
+        ],
+        [
+          "Gymnastics Parallel Bars",
+          "Parallel Bars"
+        ],
+        [
+          "Gymnastics Horizontal Bar",
+          "Horizontal Bar"
+        ],
+        "10m Platform Diving",
+        "3m Springboard Diving",
+        [
+          "Individual Archery",
+          "Archery"
+        ],
+        "Handball",
+        [
+          "Super Heavyweight Boxing (+92kg)",
+          "Super Heavyweight Boxing"
+        ],
+        [
+          "Heavyweight Boxing (92kg)",
+          "Heavyweight Boxing"
+        ],
+        [
+          "Breaking",
+          "Breakdance",
+          "Breakdancing"
+        ],
+        [
+          "Athletics",
+          "Track & field",
+          "Track and field"
+        ],
+        "Swimming",
         "Gymnastics",
-        "Artistic gymnastics"
-      ],
-      "Rhythmic gymnastics",
-      "Trampoline",
-      "Handball",
-      [
-        "Hockey",
-        "Field hockey"
-      ],
-      "Judo",
-      "Modern pentathlon",
-      "Rowing",
-      [
+        "Tennis",
         "Rugby",
-        "Rugby sevens",
-        "Rugby 7s"
+        [
+          "Table tennis",
+          "Ping pong"
+        ],
+        "Badminton",
+        [
+          "Cycling",
+          "Road cycling"
+        ],
+        [
+          "Mountain biking",
+          "Mountain bike"
+        ],
+        "Skateboarding",
+        "BMX",
+        "Diving",
+        "Boxing",
+        "Relay"
       ],
-      "Sailing",
-      "Shooting",
-      "Skateboarding",
-      [
-        "Sport climbing",
-        "Climbing",
-        "Rock climbing",
-        "Bouldering"
+      "Consultant": [
+        [
+          "200m Individual Medley Swimming",
+          "200m Medley"
+        ],
+        [
+          "400m Individual Medley Swimming",
+          "400m Medley"
+        ],
+        [
+          "4×100m Medley Swimming Relay",
+          "4×100m Medley Relay"
+        ],
+        [
+          "Mixed 4×100m Medley Swimming Relay",
+          "Mixed 4×100m Medley Relay"
+        ],
+        "Badminton Doubles",
+        "Mixed Badminton Doubles",
+        "Table Tennis Team",
+        "Mixed Table Tennis Doubles",
+        "Boxing 51kg",
+        "Boxing 57kg",
+        "Boxing 63.5kg",
+        "Boxing 71kg",
+        "Boxing 80kg",
+        "Boxing 50kg",
+        "Boxing 54kg",
+        "Boxing 60kg",
+        "Boxing 66kg",
+        "Boxing 75kg",
+        "Judo 60kg",
+        "Judo 66kg",
+        "Judo 73kg",
+        "Judo 81kg",
+        "Judo 90kg",
+        "Judo 100kg",
+        "Judo +100kg",
+        "Judo 48kg",
+        "Judo 52kg",
+        "Judo 57kg",
+        "Judo 63kg",
+        "Judo 70kg",
+        "Judo 78kg",
+        "Judo +78kg",
+        "Freestyle Wrestling 57kg",
+        "Freestyle Wrestling 65kg",
+        "Freestyle Wrestling 74kg",
+        "Freestyle Wrestling 86kg",
+        "Freestyle Wrestling 97kg",
+        "Freestyle Wrestling 125kg",
+        "Freestyle Wrestling 50kg",
+        "Freestyle Wrestling 53kg",
+        "Freestyle Wrestling 62kg",
+        "Freestyle Wrestling 68kg",
+        "Freestyle Wrestling 76kg",
+        "Weightlifting 61kg",
+        "Weightlifting 73kg",
+        "Weightlifting 89kg",
+        "Weightlifting 102kg",
+        "Weightlifting +102kg",
+        "Weightlifting 49kg",
+        "Weightlifting 59kg",
+        "Weightlifting 71kg",
+        "Weightlifting 81kg",
+        "Weightlifting +81kg",
+        "Taekwondo 58kg",
+        "Taekwondo 68kg",
+        "Taekwondo 80kg",
+        "Taekwondo +80kg",
+        "Taekwondo 49kg",
+        "Taekwondo 57kg",
+        "Taekwondo 67kg",
+        "Taekwondo +67kg",
+        [
+          "Individual Road Cycling Time Trial",
+          "Road Cycling Time Trial"
+        ],
+        "BMX Freestyle Park",
+        [
+          "Track Cycling Sprint",
+          "Sprint"
+        ],
+        [
+          "Track Cycling Team Sprint",
+          "Team Sprint"
+        ],
+        "Synchronized 10m Platform Diving",
+        "Synchronized 3m Springboard Diving",
+        "Speed Climbing",
+        "Boulder and Lead Climbing",
+        [
+          "Trampoline Gymnastics",
+          "Trampoline"
+        ],
+        [
+          "Rhythmic Gymnastics Individual All-Around",
+          "Rhythmic All-Around"
+        ],
+        [
+          "Rhythmic Gymnastics Group All-Around",
+          "Rhythmic Group All-Around"
+        ],
+        [
+          "Artistic Swimming Duet",
+          "Artistic Duet"
+        ],
+        [
+          "Artistic Swimming Team",
+          "Artistic Team"
+        ],
+        [
+          "Individual Equestrian Show Jumping",
+          "Equestrian",
+          "Horse riding",
+          "Show Jumping",
+          "Show jumping"
+        ],
+        [
+          "Team Equestrian Show Jumping",
+          "Team Show Jumping"
+        ],
+        "3,000m Steeplechase",
+        "Team Archery",
+        "Mixed Team Archery",
+        "Mixed Triathlon Relay",
+        "Judo",
+        [
+          "Wrestling",
+          "Freestyle wrestling"
+        ],
+        "Weightlifting",
+        "Taekwondo",
+        [
+          "Climbing",
+          "Rock climbing",
+          "Sport climbing"
+        ],
+        "Rhythmic gymnastics",
+        [
+          "Artistic swimming",
+          "Synchronised swimming",
+          "Synchronized swimming"
+        ]
       ],
-      "Surfing",
-      "Swimming",
-      [
-        "Artistic swimming",
-        "Synchronised swimming",
-        "Synchronized swimming"
-      ],
-      [
-        "Marathon swimming",
-        "Open water swimming"
-      ],
-      [
-        "Table tennis",
-        "Ping pong"
-      ],
-      "Taekwondo",
-      "Tennis",
-      "Triathlon",
-      "Water polo",
-      "Weightlifting",
-      [
-        "Wrestling",
+      "Engineer": [
+        [
+          "Individual Foil Fencing",
+          "Foil",
+          "Foil Fencing",
+          "Individual Foil"
+        ],
+        [
+          "Individual Sabre Fencing",
+          "Individual Sabre",
+          "Saber",
+          "Saber Fencing",
+          "Sabre",
+          "Sabre Fencing"
+        ],
+        [
+          "Individual Épée Fencing",
+          "Individual Épée",
+          "Épée",
+          "Épée Fencing"
+        ],
+        [
+          "Team Foil Fencing",
+          "Team Foil"
+        ],
+        [
+          "Team Sabre Fencing",
+          "Team Sabre"
+        ],
+        [
+          "Team Épée Fencing",
+          "Team Épée"
+        ],
+        "Greco-Roman Wrestling 60kg",
+        "Greco-Roman Wrestling 67kg",
+        "Greco-Roman Wrestling 77kg",
+        "Greco-Roman Wrestling 87kg",
+        "Greco-Roman Wrestling 97kg",
+        "Greco-Roman Wrestling 130kg",
+        [
+          "Rowing Single Sculls",
+          "Single Sculls"
+        ],
+        [
+          "Rowing Eight",
+          "Eight"
+        ],
+        [
+          "Rowing Four",
+          "Four"
+        ],
+        [
+          "Rowing Pair",
+          "Pair"
+        ],
+        [
+          "Rowing Double Sculls",
+          "Double Sculls"
+        ],
+        [
+          "Rowing Quadruple Sculls",
+          "Quadruple Sculls"
+        ],
+        [
+          "10km Marathon Swimming",
+          "10km Marathon"
+        ],
+        [
+          "Individual Equestrian Dressage",
+          "Dressage"
+        ],
+        [
+          "Team Equestrian Dressage",
+          "Team Dressage"
+        ],
+        [
+          "Individual Equestrian Eventing",
+          "Eventing"
+        ],
+        [
+          "Team Equestrian Eventing",
+          "Team Eventing"
+        ],
+        "Modern Pentathlon",
+        "20km Race Walk",
+        [
+          "10m Air Rifle Shooting",
+          "10m Air Rifle"
+        ],
+        [
+          "10m Air Pistol Shooting",
+          "10m Air Pistol"
+        ],
+        [
+          "Trap Shooting",
+          "Trap"
+        ],
+        [
+          "Skeet Shooting",
+          "Skeet"
+        ],
+        "Windsurfing",
+        "Kiteboarding",
+        [
+          "Track Cycling Team Pursuit",
+          "Team Pursuit"
+        ],
+        "Kayak Slalom",
+        "Fencing",
         "Greco-Roman wrestling",
-        "Freestyle wrestling"
+        "Rowing",
+        [
+          "Marathon swimming",
+          "Open water swimming"
+        ],
+        [
+          "Race walking",
+          "Racewalking"
+        ],
+        "Shooting",
+        [
+          "Kayaking",
+          "Kayak"
+        ]
       ],
-      "Marathon",
-      "Javelin",
-      "Discus",
-      "Shot put",
-      "Hammer throw",
-      "Pole vault",
-      "High jump",
-      "Long jump",
-      "Triple jump",
-      "Hurdles",
-      "Decathlon",
-      "Heptathlon",
-      [
-        "Sprinting",
-        "Sprint",
-        "100m",
-        "100 metres",
-        "100 meters"
+      "Engagement Manager": [
+        "Canoe Slalom",
+        "Kayak Cross",
+        "Kayak Single 1,000m Sprint",
+        "Kayak Single 500m Sprint",
+        "Kayak Double 500m Sprint",
+        "Kayak Four 500m Sprint",
+        "Canoe Single 1,000m Sprint",
+        "Canoe Single 200m Sprint",
+        "Canoe Double 500m Sprint",
+        "Lightweight Rowing Double Sculls",
+        [
+          "Track Cycling Keirin",
+          "Keirin"
+        ],
+        [
+          "Track Cycling Omnium",
+          "Omnium"
+        ],
+        [
+          "Track Cycling Madison",
+          "Madison"
+        ],
+        "Dinghy Sailing",
+        "Mixed Team Judo",
+        [
+          "25m Pistol Shooting",
+          "25m Pistol"
+        ],
+        [
+          "Canoeing",
+          "Canoe"
+        ],
+        "Sailing"
       ],
-      [
-        "Race walking",
-        "Racewalking"
+      "Partner": [
+        [
+          "25m Rapid Fire Pistol Shooting",
+          "25m Rapid Fire Pistol"
+        ],
+        [
+          "50m Rifle Three Positions Shooting",
+          "50m Rifle Three Positions"
+        ],
+        [
+          "Mixed Team 10m Air Rifle Shooting",
+          "Mixed Team 10m Air Rifle"
+        ],
+        [
+          "Mixed Team 10m Air Pistol Shooting",
+          "Mixed Team 10m Air Pistol"
+        ],
+        [
+          "Mixed Team Skeet Shooting",
+          "Mixed Team Skeet"
+        ],
+        "Skiff Sailing",
+        "Mixed Dinghy Sailing",
+        "Mixed Multihull Sailing"
       ],
-      "Steeplechase",
-      "Relay",
-      "Baseball",
-      "Softball",
-      "Cricket",
-      "Flag football",
-      "Lacrosse",
-      "Squash",
-      "Karate",
-      "Tug of war",
-      "Polo"
-    ]
+      "Design": [
+        "Mixed Marathon Race Walking Relay"
+      ]
+    }
   },
   {
     "id": 4,
